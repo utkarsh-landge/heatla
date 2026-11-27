@@ -1,0 +1,745 @@
+{
+  "n": 287,
+  "folds": {
+    "0": 100,
+    "1": 57,
+    "2": 70,
+    "3": 48,
+    "4": 12
+  },
+  "table8_extended": [
+    {
+      "features": "base",
+      "model": "poisson",
+      "setting": "fixed",
+      "r2": 0.40271290352049205,
+      "mae": 1.8507553113524682,
+      "rmse": 2.389306368531883,
+      "spearman": 0.718174965298782,
+      "top10": 0.3448275862068966
+    },
+    {
+      "features": "base",
+      "model": "poisson",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 0.01
+        },
+        {
+          "m__alpha": 1.0
+        }
+      ],
+      "r2": 0.35833902846791166,
+      "mae": 1.9215007546975822,
+      "rmse": 2.4764700876050547,
+      "spearman": 0.712365968932936,
+      "top10": 0.3448275862068966
+    },
+    {
+      "features": "base",
+      "model": "random_forest",
+      "setting": "fixed",
+      "r2": 0.4213643137641274,
+      "mae": 1.8515877373284861,
+      "rmse": 2.3517052116335915,
+      "spearman": 0.6851413193191749,
+      "top10": 0.1724137931034483
+    },
+    {
+      "features": "base",
+      "model": "random_forest",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__max_features": 0.33,
+          "m__min_samples_leaf": 10.0
+        },
+        {
+          "m__max_features": 0.5,
+          "m__min_samples_leaf": 1.0
+        },
+        {
+          "m__max_features": 0.33,
+          "m__min_samples_leaf": 10.0
+        },
+        {
+          "m__max_features": 1.0,
+          "m__min_samples_leaf": 1.0
+        },
+        {
+          "m__max_features": 1.0,
+          "m__min_samples_leaf": 5.0
+        }
+      ],
+      "r2": 0.3825966291721735,
+      "mae": 1.9279893657910008,
+      "rmse": 2.42920839066563,
+      "spearman": 0.6686936213445198,
+      "top10": 0.13793103448275862
+    },
+    {
+      "features": "base",
+      "model": "gradient_boosting",
+      "setting": "fixed",
+      "r2": 0.42559852192034275,
+      "mae": 1.8235768080997876,
+      "rmse": 2.343085027153141,
+      "spearman": 0.7190474848003074,
+      "top10": 0.3103448275862069
+    },
+    {
+      "features": "base",
+      "model": "gradient_boosting",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 2.0,
+          "m__n_estimators": 100.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 300.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 2.0,
+          "m__n_estimators": 100.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 300.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.1,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 100.0,
+          "m__subsample": 0.8
+        }
+      ],
+      "r2": 0.4170228652065966,
+      "mae": 1.8445401573240152,
+      "rmse": 2.3605110355277352,
+      "spearman": 0.7106142522711059,
+      "top10": 0.3448275862068966
+    },
+    {
+      "features": "base",
+      "model": "lasso_quadratic",
+      "setting": "alpha by inner spatial CV",
+      "chosen": [
+        0.6819018183924999,
+        0.04290433003240217,
+        0.034453031189715766,
+        0.08484373557357619,
+        0.21335774023830356
+      ],
+      "r2": 0.31935417997855386,
+      "mae": 1.9335870085867823,
+      "rmse": 2.5505912489523244,
+      "spearman": 0.6735540262166557,
+      "top10": 0.41379310344827586
+    },
+    {
+      "features": "augmented",
+      "model": "poisson",
+      "setting": "fixed",
+      "r2": 0.4825590804564631,
+      "mae": 1.670497870752986,
+      "rmse": 2.223876468222868,
+      "spearman": 0.7796221404903281,
+      "top10": 0.3448275862068966
+    },
+    {
+      "features": "augmented",
+      "model": "poisson",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 3.0
+        },
+        {
+          "m__alpha": 0.3
+        },
+        {
+          "m__alpha": 1.0
+        }
+      ],
+      "r2": 0.465557050890955,
+      "mae": 1.7298577771875254,
+      "rmse": 2.260117147583616,
+      "spearman": 0.7798026166282402,
+      "top10": 0.3793103448275862
+    },
+    {
+      "features": "augmented",
+      "model": "random_forest",
+      "setting": "fixed",
+      "r2": 0.46064803593804937,
+      "mae": 1.7786088584721502,
+      "rmse": 2.27047333961962,
+      "spearman": 0.7103441792867063,
+      "top10": 0.20689655172413793
+    },
+    {
+      "features": "augmented",
+      "model": "random_forest",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__max_features": 0.33,
+          "m__min_samples_leaf": 10.0
+        },
+        {
+          "m__max_features": 0.33,
+          "m__min_samples_leaf": 1.0
+        },
+        {
+          "m__max_features": 0.33,
+          "m__min_samples_leaf": 5.0
+        },
+        {
+          "m__max_features": 1.0,
+          "m__min_samples_leaf": 1.0
+        },
+        {
+          "m__max_features": 0.5,
+          "m__min_samples_leaf": 2.0
+        }
+      ],
+      "r2": 0.4216251989360469,
+      "mae": 1.858114321492661,
+      "rmse": 2.351175003937716,
+      "spearman": 0.6947361275340044,
+      "top10": 0.13793103448275862
+    },
+    {
+      "features": "augmented",
+      "model": "gradient_boosting",
+      "setting": "fixed",
+      "r2": 0.46811384359159014,
+      "mae": 1.7335180734335771,
+      "rmse": 2.2547044286666296,
+      "spearman": 0.7311563016826899,
+      "top10": 0.27586206896551724
+    },
+    {
+      "features": "augmented",
+      "model": "gradient_boosting",
+      "setting": "tuned",
+      "chosen": [
+        {
+          "m__learning_rate": 0.1,
+          "m__max_depth": 2.0,
+          "m__n_estimators": 300.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.1,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 100.0,
+          "m__subsample": 1.0
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 100.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 3.0,
+          "m__n_estimators": 300.0,
+          "m__subsample": 0.8
+        },
+        {
+          "m__learning_rate": 0.03,
+          "m__max_depth": 2.0,
+          "m__n_estimators": 300.0,
+          "m__subsample": 0.8
+        }
+      ],
+      "r2": 0.41845616264750707,
+      "mae": 1.7970068487019009,
+      "rmse": 2.357607494098573,
+      "spearman": 0.688578655520825,
+      "top10": 0.3448275862068966
+    },
+    {
+      "features": "augmented",
+      "model": "lasso_quadratic",
+      "setting": "alpha by inner spatial CV",
+      "chosen": [
+        0.6065608713009225,
+        0.07704392731048904,
+        0.06955241001901546,
+        0.06713127049323886,
+        0.11881495689155315
+      ],
+      "r2": 0.48022090111182436,
+      "mae": 1.6741106804485988,
+      "rmse": 2.228895361109516,
+      "spearman": 0.7676932687583098,
+      "top10": 0.41379310344827586
+    }
+  ],
+  "small_pop_sensitivity": [
+    {
+      "features": "base",
+      "model": "poisson",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.45777170541405154,
+        "mae": 1.779640928811962,
+        "rmse": 2.2603041801140002,
+        "spearman": 0.762785733570435,
+        "top10": 0.32142857142857145
+      },
+      "refit_without": {
+        "r2": 0.4544441518109874,
+        "mae": 1.7837621759525157,
+        "rmse": 2.267229104069507,
+        "spearman": 0.7608814720776864,
+        "top10": 0.32142857142857145
+      }
+    },
+    {
+      "features": "base",
+      "model": "random_forest",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.5031461597095039,
+        "mae": 1.748290969843361,
+        "rmse": 2.1636655264937135,
+        "spearman": 0.7508047550118919,
+        "top10": 0.17857142857142858
+      },
+      "refit_without": {
+        "r2": 0.5040658728438586,
+        "mae": 1.7392904016354014,
+        "rmse": 2.161662046615172,
+        "spearman": 0.7492424157715883,
+        "top10": 0.17857142857142858
+      }
+    },
+    {
+      "features": "base",
+      "model": "gradient_boosting",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.5167307500425309,
+        "mae": 1.7241532989523698,
+        "rmse": 2.1338819075142803,
+        "spearman": 0.773203516655989,
+        "top10": 0.2857142857142857
+      },
+      "refit_without": {
+        "r2": 0.544520523110642,
+        "mae": 1.665230347854143,
+        "rmse": 2.071620531979001,
+        "spearman": 0.7871275725890274,
+        "top10": 0.35714285714285715
+      }
+    },
+    {
+      "features": "augmented",
+      "model": "poisson",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.5318038250354917,
+        "mae": 1.601376815179436,
+        "rmse": 2.100340615931472,
+        "spearman": 0.8127651770718103,
+        "top10": 0.35714285714285715
+      },
+      "refit_without": {
+        "r2": 0.5131775810634859,
+        "mae": 1.6122829219543533,
+        "rmse": 2.1417120741582285,
+        "spearman": 0.8119734472485363,
+        "top10": 0.35714285714285715
+      }
+    },
+    {
+      "features": "augmented",
+      "model": "random_forest",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.5241473089910345,
+        "mae": 1.6889011516583248,
+        "rmse": 2.1174446413257124,
+        "spearman": 0.7618755582256547,
+        "top10": 0.17857142857142858
+      },
+      "refit_without": {
+        "r2": 0.526924963052208,
+        "mae": 1.678254409441203,
+        "rmse": 2.111255607517341,
+        "spearman": 0.7645079029120485,
+        "top10": 0.17857142857142858
+      }
+    },
+    {
+      "features": "augmented",
+      "model": "gradient_boosting",
+      "n": 276,
+      "eval_only_drop": {
+        "r2": 0.5256128431736902,
+        "mae": 1.6577852957902806,
+        "rmse": 2.1141814670797423,
+        "spearman": 0.7720507420502918,
+        "top10": 0.2857142857142857
+      },
+      "refit_without": {
+        "r2": 0.5528840007026484,
+        "mae": 1.616240523828855,
+        "rmse": 2.0525129476556367,
+        "spearman": 0.7948028423826418,
+        "top10": 0.25
+      }
+    }
+  ],
+  "small_pop_zips": [
+    {
+      "zip": "90071",
+      "population": 872
+    },
+    {
+      "zip": "90073",
+      "population": 8
+    },
+    {
+      "zip": "90095",
+      "population": 1
+    },
+    {
+      "zip": "90506",
+      "population": 7
+    },
+    {
+      "zip": "90747",
+      "population": 900
+    },
+    {
+      "zip": "90822",
+      "population": 6
+    },
+    {
+      "zip": "91210",
+      "population": 219
+    },
+    {
+      "zip": "91371",
+      "population": 614
+    },
+    {
+      "zip": "91608",
+      "population": 34
+    },
+    {
+      "zip": "91759",
+      "population": 587
+    },
+    {
+      "zip": "93563",
+      "population": 271
+    }
+  ],
+  "shrinkage": {
+    "poisson_base": {
+      "slope": 0.5338333443378152,
+      "sd_ratio": 0.8131423520058337
+    },
+    "random_forest_base": {
+      "slope": 0.46179853584782327,
+      "sd_ratio": 0.7075383216131161
+    },
+    "gradient_boosting_base": {
+      "slope": 0.5129043625830481,
+      "sd_ratio": 0.7741602006787237
+    },
+    "lasso_base": {
+      "slope": 0.5045171610395399,
+      "sd_ratio": 0.8238830033221405
+    },
+    "poisson_augmented": {
+      "slope": 0.6104215085449651,
+      "sd_ratio": 0.8529317254833466
+    },
+    "random_forest_augmented": {
+      "slope": 0.4704336958773504,
+      "sd_ratio": 0.690074820230002
+    },
+    "gradient_boosting_augmented": {
+      "slope": 0.5069386539039106,
+      "sd_ratio": 0.7366309925952417
+    },
+    "lasso_augmented": {
+      "slope": 0.5251374941958005,
+      "sd_ratio": 0.7446636586189357
+    }
+  },
+  "pfi": {
+    "poisson": {
+      "pm25": {
+        "mae_increase": 0.05859078648770732,
+        "r2_drop": 0.04326130242949436
+      },
+      "ozone": {
+        "mae_increase": 0.1038878284078848,
+        "r2_drop": 0.056775266345909015
+      },
+      "asthma_ed_per10k": {
+        "mae_increase": 0.49824545429719586,
+        "r2_drop": 0.3461790215850872
+      },
+      "cardiovascular_ed_per10k": {
+        "mae_increase": 0.016394906481048487,
+        "r2_drop": 0.0025782021434585982
+      },
+      "poverty_pct": {
+        "mae_increase": 0.003999482957606587,
+        "r2_drop": 0.0030305285748508377
+      },
+      "elderly65_pct": {
+        "mae_increase": 0.09614949217501416,
+        "r2_drop": 0.07209762719473403
+      },
+      "edu_lt_hs_pct": {
+        "mae_increase": 0.008880884920197358,
+        "r2_drop": 0.008121440647126195
+      },
+      "ling_isol_pct": {
+        "mae_increase": 0.09729228300113038,
+        "r2_drop": 0.06464466519362456
+      },
+      "unemployment_pct": {
+        "mae_increase": -0.0005334504778014235,
+        "r2_drop": 0.0016816190845746848
+      },
+      "housing_burden_pct": {
+        "mae_increase": 0.017205294438643493,
+        "r2_drop": 0.01492549175078277
+      },
+      "pop_density_per_sqmi": {
+        "mae_increase": 0.11290879437066087,
+        "r2_drop": 0.050844575054541714
+      },
+      "pct_renters": {
+        "mae_increase": 0.06465181921777553,
+        "r2_drop": 0.04168935901634765
+      },
+      "pct_no_vehicle": {
+        "mae_increase": 0.078067424418783,
+        "r2_drop": 0.08554901685335685
+      },
+      "pct_uninsured": {
+        "mae_increase": 0.16734309454374383,
+        "r2_drop": 0.12411884130888459
+      },
+      "pct_construction": {
+        "mae_increase": 0.2082952306275052,
+        "r2_drop": 0.12462269967019567
+      }
+    },
+    "random_forest": {
+      "pm25": {
+        "mae_increase": -0.034574744446287574,
+        "r2_drop": -0.010074006544572989
+      },
+      "ozone": {
+        "mae_increase": 0.020492160414498514,
+        "r2_drop": 0.01772803742063654
+      },
+      "asthma_ed_per10k": {
+        "mae_increase": 0.6355382635328285,
+        "r2_drop": 0.3944126979018645
+      },
+      "cardiovascular_ed_per10k": {
+        "mae_increase": 0.013781905494879405,
+        "r2_drop": 0.0007170198271702267
+      },
+      "poverty_pct": {
+        "mae_increase": 0.0031173900712787644,
+        "r2_drop": 0.0003371551358455058
+      },
+      "elderly65_pct": {
+        "mae_increase": 0.01971859569582574,
+        "r2_drop": 0.0033405635806866107
+      },
+      "edu_lt_hs_pct": {
+        "mae_increase": 0.008041433987679968,
+        "r2_drop": 0.002677984119009806
+      },
+      "ling_isol_pct": {
+        "mae_increase": -0.005436336715226801,
+        "r2_drop": -0.004638670988366272
+      },
+      "unemployment_pct": {
+        "mae_increase": 0.008245367496099458,
+        "r2_drop": 0.0024472187082976342
+      },
+      "housing_burden_pct": {
+        "mae_increase": 0.010690832063858274,
+        "r2_drop": 0.0042582469854139035
+      },
+      "pop_density_per_sqmi": {
+        "mae_increase": -0.009393869239935711,
+        "r2_drop": -0.0133602648936952
+      },
+      "pct_renters": {
+        "mae_increase": 0.016077310400787963,
+        "r2_drop": 0.000989474443797129
+      },
+      "pct_no_vehicle": {
+        "mae_increase": 0.013235675254284932,
+        "r2_drop": 0.00539403154479656
+      },
+      "pct_uninsured": {
+        "mae_increase": 0.010450763386310603,
+        "r2_drop": 0.005016822743496624
+      },
+      "pct_construction": {
+        "mae_increase": 0.09876332003710625,
+        "r2_drop": 0.05010366148015206
+      }
+    },
+    "gradient_boosting": {
+      "pm25": {
+        "mae_increase": -0.010422295266588078,
+        "r2_drop": 0.004933882745681636
+      },
+      "ozone": {
+        "mae_increase": 0.028398834723096327,
+        "r2_drop": 0.02812613731970379
+      },
+      "asthma_ed_per10k": {
+        "mae_increase": 0.7027321519490842,
+        "r2_drop": 0.4197349004448522
+      },
+      "cardiovascular_ed_per10k": {
+        "mae_increase": 0.03682203736995801,
+        "r2_drop": 0.014177613947012816
+      },
+      "poverty_pct": {
+        "mae_increase": -0.0017636864372740139,
+        "r2_drop": -0.0023127031242020416
+      },
+      "elderly65_pct": {
+        "mae_increase": 0.03128052996840426,
+        "r2_drop": 0.014594978589421605
+      },
+      "edu_lt_hs_pct": {
+        "mae_increase": 0.007038688741338297,
+        "r2_drop": -0.0007507352087956806
+      },
+      "ling_isol_pct": {
+        "mae_increase": 0.027831260201629047,
+        "r2_drop": 0.020061750842328148
+      },
+      "unemployment_pct": {
+        "mae_increase": 0.0051157783516799366,
+        "r2_drop": -0.0007347691718302763
+      },
+      "housing_burden_pct": {
+        "mae_increase": 0.00323952071130648,
+        "r2_drop": 0.0012556464037517256
+      },
+      "pop_density_per_sqmi": {
+        "mae_increase": 0.012618321768997244,
+        "r2_drop": -0.005632887299052032
+      },
+      "pct_renters": {
+        "mae_increase": 0.019456813143744287,
+        "r2_drop": 0.0010105994434800873
+      },
+      "pct_no_vehicle": {
+        "mae_increase": 0.031148568036609734,
+        "r2_drop": 0.016258118856010823
+      },
+      "pct_uninsured": {
+        "mae_increase": 0.01656272364159007,
+        "r2_drop": 0.013584079135423168
+      },
+      "pct_construction": {
+        "mae_increase": 0.11966117845421724,
+        "r2_drop": 0.0704155349483492
+      }
+    }
+  },
+  "mean_abs_shap": {
+    "poisson": {
+      "pm25": 0.0465,
+      "ozone": 0.1066,
+      "asthma_ed_per10k": 0.0914,
+      "cardiovascular_ed_per10k": 0.0272,
+      "poverty_pct": 0.0099,
+      "elderly65_pct": 0.0384,
+      "edu_lt_hs_pct": 0.0188,
+      "ling_isol_pct": 0.035,
+      "unemployment_pct": 0.0066,
+      "housing_burden_pct": 0.0169,
+      "pop_density_per_sqmi": 0.0478,
+      "pct_renters": 0.0376,
+      "pct_no_vehicle": 0.0393,
+      "pct_uninsured": 0.048,
+      "pct_construction": 0.059
+    },
+    "random_forest": {
+      "pm25": 0.1308,
+      "ozone": 0.6734,
+      "asthma_ed_per10k": 1.3281,
+      "cardiovascular_ed_per10k": 0.1987,
+      "poverty_pct": 0.024,
+      "elderly65_pct": 0.1077,
+      "edu_lt_hs_pct": 0.1168,
+      "ling_isol_pct": 0.0559,
+      "unemployment_pct": 0.0662,
+      "housing_burden_pct": 0.0365,
+      "pop_density_per_sqmi": 0.0969,
+      "pct_renters": 0.151,
+      "pct_no_vehicle": 0.0597,
+      "pct_uninsured": 0.0531,
+      "pct_construction": 0.4728
+    },
+    "gradient_boosting": {
+      "pm25": 0.198,
+      "ozone": 0.7329,
+      "asthma_ed_per10k": 1.2918,
+      "cardiovascular_ed_per10k": 0.2573,
+      "poverty_pct": 0.0395,
+      "elderly65_pct": 0.2195,
+      "edu_lt_hs_pct": 0.1111,
+      "ling_isol_pct": 0.1484,
+      "unemployment_pct": 0.087,
+      "housing_burden_pct": 0.0482,
+      "pop_density_per_sqmi": 0.1559,
+      "pct_renters": 0.2774,
+      "pct_no_vehicle": 0.1508,
+      "pct_uninsured": 0.1017,
+      "pct_construction": 0.4403
+    }
+  }
+}

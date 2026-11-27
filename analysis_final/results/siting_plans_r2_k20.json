@@ -1,0 +1,410 @@
+{
+ "Model (augmented Poisson)": [
+  {
+   "name": "Ascot Branch Library",
+   "lat": 33.97444000000001,
+   "lon": -118.27443000000001
+  },
+  {
+   "name": "Del Aire Park",
+   "lat": 33.9178,
+   "lon": -118.3751
+  },
+  {
+   "name": "East Los Angeles Service Center",
+   "lat": 34.037143999999984,
+   "lon": -118.17930299999999
+  },
+  {
+   "name": "Felipe de Neve Branch Library",
+   "lat": 34.063479999999984,
+   "lon": -118.28439
+  },
+  {
+   "name": "George Washington Carver Park",
+   "lat": 33.925639999999994,
+   "lon": -118.25054
+  },
+  {
+   "name": "Granada Hills Branch Library",
+   "lat": 34.264019999999995,
+   "lon": -118.49765000000001
+  },
+  {
+   "name": "Junipero Serra Branch Library",
+   "lat": 34.00164999999999,
+   "lon": -118.27466
+  },
+  {
+   "name": "La Puente Library",
+   "lat": 34.0203,
+   "lon": -117.9515
+  },
+  {
+   "name": "Little Tokyo Branch Library",
+   "lat": 34.05012999999999,
+   "lon": -118.24378
+  },
+  {
+   "name": "Morningside Park Branch Library",
+   "lat": 33.96068,
+   "lon": -118.32789
+  },
+  {
+   "name": "North Hollywood Amelia Earhart Regional Library",
+   "lat": 34.16580999999999,
+   "lon": -118.37944000000002
+  },
+  {
+   "name": "Pacoima Branch Library",
+   "lat": 34.26151999999999,
+   "lon": -118.42953000000001
+  },
+  {
+   "name": "Panorama City Branch Library",
+   "lat": 34.22195000000001,
+   "lon": -118.44656999999998
+  },
+  {
+   "name": "Slawson AJCC",
+   "lat": 33.99055935999999,
+   "lon": -118.16817929999999
+  },
+  {
+   "name": "South Whittier Library",
+   "lat": 33.92423388,
+   "lon": -118.02449199999998
+  },
+  {
+   "name": "Southeast LA Comprehensive AJCC",
+   "lat": 33.94274348,
+   "lon": -118.1953866
+  },
+  {
+   "name": "Sun Valley Branch Library",
+   "lat": 34.21505,
+   "lon": -118.37105
+  },
+  {
+   "name": "Veteran's Memorial Community Regional Park",
+   "lat": 34.32509232999999,
+   "lon": -118.415507
+  },
+  {
+   "name": "Washington Irving Branch Library",
+   "lat": 34.04014999999998,
+   "lon": -118.32889999999999
+  },
+  {
+   "name": "West Valley Regional Branch Library",
+   "lat": 34.193059999999996,
+   "lon": -118.54810999999998
+  }
+ ],
+ "UCLA label (reference)": [
+  {
+   "name": "Ascot Branch Library",
+   "lat": 33.97444000000001,
+   "lon": -118.27443000000001
+  },
+  {
+   "name": "Atwater Village Branch Library",
+   "lat": 34.12022,
+   "lon": -118.25933000000002
+  },
+  {
+   "name": "East Los Angeles Service Center",
+   "lat": 34.037143999999984,
+   "lon": -118.17930299999999
+  },
+  {
+   "name": "East Rancho Dominguez Community Center and Park",
+   "lat": 33.89477,
+   "lon": -118.19271
+  },
+  {
+   "name": "Felipe de Neve Branch Library",
+   "lat": 34.063479999999984,
+   "lon": -118.28439
+  },
+  {
+   "name": "George Washington Carver Park",
+   "lat": 33.925639999999994,
+   "lon": -118.25054
+  },
+  {
+   "name": "Granada Hills Branch Library",
+   "lat": 34.264019999999995,
+   "lon": -118.49765000000001
+  },
+  {
+   "name": "Junipero Serra Branch Library",
+   "lat": 34.00164999999999,
+   "lon": -118.27466
+  },
+  {
+   "name": "La Puente Library",
+   "lat": 34.0203,
+   "lon": -117.9515
+  },
+  {
+   "name": "Little Tokyo Branch Library",
+   "lat": 34.05012999999999,
+   "lon": -118.24378
+  },
+  {
+   "name": "Morningside Park Branch Library",
+   "lat": 33.96068,
+   "lon": -118.32789
+  },
+  {
+   "name": "North Hollywood Amelia Earhart Regional Library",
+   "lat": 34.16580999999999,
+   "lon": -118.37944000000002
+  },
+  {
+   "name": "Pacoima Branch Library",
+   "lat": 34.26151999999999,
+   "lon": -118.42953000000001
+  },
+  {
+   "name": "Panorama City Branch Library",
+   "lat": 34.22195000000001,
+   "lon": -118.44656999999998
+  },
+  {
+   "name": "Slawson AJCC",
+   "lat": 33.99055935999999,
+   "lon": -118.16817929999999
+  },
+  {
+   "name": "South Whittier Library",
+   "lat": 33.92423388,
+   "lon": -118.02449199999998
+  },
+  {
+   "name": "Southeast LA Comprehensive AJCC",
+   "lat": 33.94274348,
+   "lon": -118.1953866
+  },
+  {
+   "name": "Sun Valley Branch Library",
+   "lat": 34.21505,
+   "lon": -118.37105
+  },
+  {
+   "name": "Veteran's Memorial Community Regional Park",
+   "lat": 34.32509232999999,
+   "lon": -118.415507
+  },
+  {
+   "name": "Washington Irving Branch Library",
+   "lat": 34.04014999999998,
+   "lon": -118.32889999999999
+  }
+ ],
+ "Population": [
+  {
+   "name": "Ascot Branch Library",
+   "lat": 33.97444000000001,
+   "lon": -118.27443000000001
+  },
+  {
+   "name": "Atwater Village Branch Library",
+   "lat": 34.12022,
+   "lon": -118.25933000000002
+  },
+  {
+   "name": "Dee Hardison Sports Center",
+   "lat": 33.826919999999994,
+   "lon": -118.325881
+  },
+  {
+   "name": "Del Aire Park",
+   "lat": 33.9178,
+   "lon": -118.3751
+  },
+  {
+   "name": "East Los Angeles Service Center",
+   "lat": 34.037143999999984,
+   "lon": -118.17930299999999
+  },
+  {
+   "name": "Felipe de Neve Branch Library",
+   "lat": 34.063479999999984,
+   "lon": -118.28439
+  },
+  {
+   "name": "George Washington Carver Park",
+   "lat": 33.925639999999994,
+   "lon": -118.25054
+  },
+  {
+   "name": "Junipero Serra Branch Library",
+   "lat": 34.00164999999999,
+   "lon": -118.27466
+  },
+  {
+   "name": "La Puente Library",
+   "lat": 34.0203,
+   "lon": -117.9515
+  },
+  {
+   "name": "Morningside Park Branch Library",
+   "lat": 33.96068,
+   "lon": -118.32789
+  },
+  {
+   "name": "North Hollywood Amelia Earhart Regional Library",
+   "lat": 34.16580999999999,
+   "lon": -118.37944000000002
+  },
+  {
+   "name": "Pacoima Branch Library",
+   "lat": 34.26151999999999,
+   "lon": -118.42953000000001
+  },
+  {
+   "name": "Palms - Rancho Park Branch Library",
+   "lat": 34.03383,
+   "lon": -118.41797999999999
+  },
+  {
+   "name": "Panorama City Branch Library",
+   "lat": 34.22195000000001,
+   "lon": -118.44656999999998
+  },
+  {
+   "name": "San Gabriel Library",
+   "lat": 34.09575903,
+   "lon": -118.099425
+  },
+  {
+   "name": "Slawson AJCC",
+   "lat": 33.99055935999999,
+   "lon": -118.16817929999999
+  },
+  {
+   "name": "South Whittier Library",
+   "lat": 33.92423388,
+   "lon": -118.02449199999998
+  },
+  {
+   "name": "Southeast LA Comprehensive AJCC",
+   "lat": 33.94274348,
+   "lon": -118.1953866
+  },
+  {
+   "name": "Washington Irving Branch Library",
+   "lat": 34.04014999999998,
+   "lon": -118.32889999999999
+  },
+  {
+   "name": "Will & Ariel Durant Branch Library",
+   "lat": 34.09755999999999,
+   "lon": -118.34562
+  }
+ ],
+ "Disadvantaged population": [
+  {
+   "name": "Ascot Branch Library",
+   "lat": 33.97444000000001,
+   "lon": -118.27443000000001
+  },
+  {
+   "name": "Clifton M. Brakensiek Library",
+   "lat": 33.882450000000006,
+   "lon": -118.12150000000001
+  },
+  {
+   "name": "Del Aire Park",
+   "lat": 33.9178,
+   "lon": -118.3751
+  },
+  {
+   "name": "East Los Angeles Service Center",
+   "lat": 34.037143999999984,
+   "lon": -118.17930299999999
+  },
+  {
+   "name": "East Rancho Dominguez Community Center and Park",
+   "lat": 33.89477,
+   "lon": -118.19271
+  },
+  {
+   "name": "El Monte Library",
+   "lat": 34.07249999999999,
+   "lon": -118.02889999999998
+  },
+  {
+   "name": "Felipe de Neve Branch Library",
+   "lat": 34.063479999999984,
+   "lon": -118.28439
+  },
+  {
+   "name": "George Washington Carver Park",
+   "lat": 33.925639999999994,
+   "lon": -118.25054
+  },
+  {
+   "name": "Junipero Serra Branch Library",
+   "lat": 34.00164999999999,
+   "lon": -118.27466
+  },
+  {
+   "name": "La Puente Library",
+   "lat": 34.0203,
+   "lon": -117.9515
+  },
+  {
+   "name": "Little Tokyo Branch Library",
+   "lat": 34.05012999999999,
+   "lon": -118.24378
+  },
+  {
+   "name": "Morningside Park Branch Library",
+   "lat": 33.96068,
+   "lon": -118.32789
+  },
+  {
+   "name": "North Hollywood Amelia Earhart Regional Library",
+   "lat": 34.16580999999999,
+   "lon": -118.37944000000002
+  },
+  {
+   "name": "Pacoima Branch Library",
+   "lat": 34.26151999999999,
+   "lon": -118.42953000000001
+  },
+  {
+   "name": "Panorama City Branch Library",
+   "lat": 34.22195000000001,
+   "lon": -118.44656999999998
+  },
+  {
+   "name": "Rancho Dominguez AJCC (KRA)",
+   "lat": 33.850082609999994,
+   "lon": -118.208506
+  },
+  {
+   "name": "Slawson AJCC",
+   "lat": 33.99055935999999,
+   "lon": -118.16817929999999
+  },
+  {
+   "name": "Southeast LA Comprehensive AJCC",
+   "lat": 33.94274348,
+   "lon": -118.1953866
+  },
+  {
+   "name": "Sun Valley Branch Library",
+   "lat": 34.21505,
+   "lon": -118.37105
+  },
+  {
+   "name": "Washington Irving Branch Library",
+   "lat": 34.04014999999998,
+   "lon": -118.32889999999999
+  }
+ ]
+}

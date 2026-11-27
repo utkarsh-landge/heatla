@@ -1,0 +1,49 @@
+{
+ "matched_2010": 285,
+ "base": {
+  "pop2020": {
+   "r2": 0.403,
+   "mae": 1.851,
+   "rmse": 2.389,
+   "spearman": 0.718,
+   "top10": 0.345
+  },
+  "density2010": {
+   "r2": 0.409,
+   "mae": 1.849,
+   "rmse": 2.378,
+   "spearman": 0.723,
+   "top10": 0.345
+  },
+  "density_and_weights2010": {
+   "r2": 0.405,
+   "mae": 1.854,
+   "rmse": 2.385,
+   "spearman": 0.724,
+   "top10": 0.345
+  }
+ },
+ "augmented": {
+  "pop2020": {
+   "r2": 0.483,
+   "mae": 1.67,
+   "rmse": 2.224,
+   "spearman": 0.78,
+   "top10": 0.345
+  },
+  "density2010": {
+   "r2": 0.487,
+   "mae": 1.678,
+   "rmse": 2.215,
+   "spearman": 0.786,
+   "top10": 0.345
+  },
+  "density_and_weights2010": {
+   "r2": 0.48,
+   "mae": 1.688,
+   "rmse": 2.23,
+   "spearman": 0.785,
+   "top10": 0.345
+  }
+ }
+}

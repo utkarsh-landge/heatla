@@ -1,0 +1,27 @@
+n=287  missing 2014-18=0  max |input target - raw 2008-18 L4 rate| = 0
+label agreement L4: spearman=0.749  pearson=0.073  mean 08-18=10.04  mean 14-18=6.79
+   subset   n     label  features             model     r2   mae  rmse  spearman  top10
+  all 287 287 2008-2018      base           poisson  0.403 1.851 2.389     0.718  0.345
+  all 287 287 2008-2018      base     random_forest  0.421 1.852 2.352     0.685  0.172
+  all 287 287 2008-2018      base gradient_boosting  0.426 1.824 2.343     0.719  0.310
+  all 287 287 2008-2018 augmented           poisson  0.483 1.670 2.224     0.780  0.345
+  all 287 287 2008-2018 augmented     random_forest  0.461 1.779 2.270     0.710  0.207
+  all 287 287 2008-2018 augmented gradient_boosting  0.468 1.734 2.255     0.731  0.276
+  all 287 287 2014-2018      base           poisson  0.046 1.635 6.398     0.736  0.483
+  all 287 287 2014-2018      base     random_forest -0.376 2.028 7.685     0.736  0.448
+  all 287 287 2014-2018      base gradient_boosting -0.866 1.991 8.950     0.739  0.448
+  all 287 287 2014-2018 augmented           poisson  0.026 1.597 6.467     0.740  0.414
+  all 287 287 2014-2018 augmented     random_forest -0.338 1.982 7.579     0.707  0.414
+  all 287 287 2014-2018 augmented gradient_boosting -0.272 1.898 7.389     0.717  0.448
+pop>=1000 276 2008-2018      base           poisson  0.454 1.784 2.267     0.761  0.321
+pop>=1000 276 2008-2018      base     random_forest  0.504 1.739 2.162     0.749  0.179
+pop>=1000 276 2008-2018      base gradient_boosting  0.545 1.665 2.072     0.787  0.357
+pop>=1000 276 2008-2018 augmented           poisson  0.513 1.612 2.142     0.812  0.357
+pop>=1000 276 2008-2018 augmented     random_forest  0.527 1.678 2.111     0.765  0.179
+pop>=1000 276 2008-2018 augmented gradient_boosting  0.553 1.616 2.053     0.795  0.250
+pop>=1000 276 2014-2018      base           poisson  0.465 1.104 1.470     0.743  0.571
+pop>=1000 276 2014-2018      base     random_forest  0.571 1.002 1.316     0.772  0.571
+pop>=1000 276 2014-2018      base gradient_boosting  0.574 0.990 1.311     0.778  0.429
+pop>=1000 276 2014-2018 augmented           poisson  0.408 1.059 1.546     0.766  0.536
+pop>=1000 276 2014-2018 augmented     random_forest  0.584 0.955 1.295     0.790  0.607
+pop>=1000 276 2014-2018 augmented gradient_boosting  0.589 0.987 1.288     0.783  0.429

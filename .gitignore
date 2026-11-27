@@ -26,3 +26,7 @@ legacy/dashboard/node_modules/
 legacy/data/raw/*
 legacy/data/interim/*
 legacy/data/processed/*
+
+# Census 2010 Gazetteer ZCTA file used by analysis_final/pop2010_sensitivity.py (6 MB download):
+# https://www2.census.gov/geo/docs/maps-data/data/gazetteer/Gaz_zcta_national.zip
+analysis_final/inputs/Gaz_zcta_national_2010.txt

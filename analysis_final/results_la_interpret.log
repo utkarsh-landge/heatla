@@ -1,0 +1,299 @@
+base poisson done
+base random_forest done
+base gradient_boosting done
+augmented poisson done
+augmented random_forest done
+augmented gradient_boosting done
+pfi/shap poisson
+pfi/shap random_forest
+pfi/shap gradient_boosting
+{
+ "table8_extended": [
+  {
+   "features": "base",
+   "model": "poisson",
+   "setting": "fixed",
+   "r2": 0.40271290352049205,
+   "mae": 1.8507553113524682,
+   "rmse": 2.389306368531883,
+   "spearman": 0.718174965298782,
+   "top10": 0.3448275862068966
+  },
+  {
+   "features": "base",
+   "model": "poisson",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 0.01
+    },
+    {
+     "m__alpha": 1.0
+    }
+   ],
+   "r2": 0.35833902846791166,
+   "mae": 1.9215007546975822,
+   "rmse": 2.4764700876050547,
+   "spearman": 0.712365968932936,
+   "top10": 0.3448275862068966
+  },
+  {
+   "features": "base",
+   "model": "random_forest",
+   "setting": "fixed",
+   "r2": 0.4213643137641274,
+   "mae": 1.8515877373284861,
+   "rmse": 2.3517052116335915,
+   "spearman": 0.6851413193191749,
+   "top10": 0.1724137931034483
+  },
+  {
+   "features": "base",
+   "model": "random_forest",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__max_features": 0.33,
+     "m__min_samples_leaf": 10.0
+    },
+    {
+     "m__max_features": 0.5,
+     "m__min_samples_leaf": 1.0
+    },
+    {
+     "m__max_features": 0.33,
+     "m__min_samples_leaf": 10.0
+    },
+    {
+     "m__max_features": 1.0,
+     "m__min_samples_leaf": 1.0
+    },
+    {
+     "m__max_features": 1.0,
+     "m__min_samples_leaf": 5.0
+    }
+   ],
+   "r2": 0.3825966291721735,
+   "mae": 1.9279893657910008,
+   "rmse": 2.42920839066563,
+   "spearman": 0.6686936213445198,
+   "top10": 0.13793103448275862
+  },
+  {
+   "features": "base",
+   "model": "gradient_boosting",
+   "setting": "fixed",
+   "r2": 0.42559852192034275,
+   "mae": 1.8235768080997876,
+   "rmse": 2.343085027153141,
+   "spearman": 0.7190474848003074,
+   "top10": 0.3103448275862069
+  },
+  {
+   "features": "base",
+   "model": "gradient_boosting",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 2.0,
+     "m__n_estimators": 100.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 300.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 2.0,
+     "m__n_estimators": 100.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 300.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.1,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 100.0,
+     "m__subsample": 0.8
+    }
+   ],
+   "r2": 0.4170228652065966,
+   "mae": 1.8445401573240152,
+   "rmse": 2.3605110355277352,
+   "spearman": 0.7106142522711059,
+   "top10": 0.3448275862068966
+  },
+  {
+   "features": "base",
+   "model": "lasso_quadratic",
+   "setting": "alpha by inner spatial CV",
+   "chosen": [
+    0.6819018183924999,
+    0.04290433003240217,
+    0.034453031189715766,
+    0.08484373557357619,
+    0.21335774023830356
+   ],
+   "r2": 0.31935417997855386,
+   "mae": 1.9335870085867823,
+   "rmse": 2.5505912489523244,
+   "spearman": 0.6735540262166557,
+   "top10": 0.41379310344827586
+  },
+  {
+   "features": "augmented",
+   "model": "poisson",
+   "setting": "fixed",
+   "r2": 0.4825590804564631,
+   "mae": 1.670497870752986,
+   "rmse": 2.223876468222868,
+   "spearman": 0.7796221404903281,
+   "top10": 0.3448275862068966
+  },
+  {
+   "features": "augmented",
+   "model": "poisson",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 3.0
+    },
+    {
+     "m__alpha": 0.3
+    },
+    {
+     "m__alpha": 1.0
+    }
+   ],
+   "r2": 0.465557050890955,
+   "mae": 1.7298577771875254,
+   "rmse": 2.260117147583616,
+   "spearman": 0.7798026166282402,
+   "top10": 0.3793103448275862
+  },
+  {
+   "features": "augmented",
+   "model": "random_forest",
+   "setting": "fixed",
+   "r2": 0.46064803593804937,
+   "mae": 1.7786088584721502,
+   "rmse": 2.27047333961962,
+   "spearman": 0.7103441792867063,
+   "top10": 0.20689655172413793
+  },
+  {
+   "features": "augmented",
+   "model": "random_forest",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__max_features": 0.33,
+     "m__min_samples_leaf": 10.0
+    },
+    {
+     "m__max_features": 0.33,
+     "m__min_samples_leaf": 1.0
+    },
+    {
+     "m__max_features": 0.33,
+     "m__min_samples_leaf": 5.0
+    },
+    {
+     "m__max_features": 1.0,
+     "m__min_samples_leaf": 1.0
+    },
+    {
+     "m__max_features": 0.5,
+     "m__min_samples_leaf": 2.0
+    }
+   ],
+   "r2": 0.4216251989360469,
+   "mae": 1.858114321492661,
+   "rmse": 2.351175003937716,
+   "spearman": 0.6947361275340044,
+   "top10": 0.13793103448275862
+  },
+  {
+   "features": "augmented",
+   "model": "gradient_boosting",
+   "setting": "fixed",
+   "r2": 0.46811384359159014,
+   "mae": 1.7335180734335771,
+   "rmse": 2.2547044286666296,
+   "spearman": 0.7311563016826899,
+   "top10": 0.27586206896551724
+  },
+  {
+   "features": "augmented",
+   "model": "gradient_boosting",
+   "setting": "tuned",
+   "chosen": [
+    {
+     "m__learning_rate": 0.1,
+     "m__max_depth": 2.0,
+     "m__n_estimators": 300.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.1,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 100.0,
+     "m__subsample": 1.0
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 100.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 3.0,
+     "m__n_estimators": 300.0,
+     "m__subsample": 0.8
+    },
+    {
+     "m__learning_rate": 0.03,
+     "m__max_depth": 2.0,
+     "m__n_estimators": 300.0,
+     "m__subsample": 0.8
+    }
+   ],
+   "r2": 0.41845616264750707,
+   "mae": 1.7970068487019009,
+   "rmse": 2.357607494098573,
+   "spearman": 0.688578655520825,
+   "top10": 0.3448275862068966
+  },
+  {
+   "features": "augmented",
+   "model": "lasso_quadratic",
+   "setting": "alpha by inner spatial CV",
+   "chosen": [
+    0.6065608713009225,
+    0.07704392731048904,
+    0.06955241001901546,
+    0.0671

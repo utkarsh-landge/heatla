@@ -1,0 +1,62 @@
+{
+  "ucla_period": "2014-2018",
+  "heat_level": 4,
+  "fold_sizes": [
+    100,
+    57,
+    70,
+    48,
+    12
+  ],
+  "sample_weight_field": "population",
+  "training_target": "excess_er_rate_per_10k",
+  "evaluation_target": "excess_er_number",
+  "features": {
+    "base": [
+      "pm25",
+      "ozone",
+      "asthma_ed_per10k",
+      "cardiovascular_ed_per10k",
+      "poverty_pct",
+      "elderly65_pct",
+      "edu_lt_hs_pct",
+      "ling_isol_pct",
+      "unemployment_pct",
+      "housing_burden_pct",
+      "pop_density_per_sqmi"
+    ],
+    "augmented": [
+      "pm25",
+      "ozone",
+      "asthma_ed_per10k",
+      "cardiovascular_ed_per10k",
+      "poverty_pct",
+      "elderly65_pct",
+      "edu_lt_hs_pct",
+      "ling_isol_pct",
+      "unemployment_pct",
+      "housing_burden_pct",
+      "pop_density_per_sqmi",
+      "pct_renters",
+      "pct_no_vehicle",
+      "pct_uninsured",
+      "pct_construction"
+    ]
+  },
+  "models": {
+    "poisson": {
+      "alpha": 1.0,
+      "max_iter": 5000
+    },
+    "random_forest": {
+      "n_estimators": 500,
+      "min_samples_leaf": 2,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "gradient_boosting": {
+      "loss": "squared_error",
+      "random_state": 42
+    }
+  }
+}

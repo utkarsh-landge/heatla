@@ -1,0 +1,34 @@
+{
+  "label_layer": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/zip_ER/FeatureServer/0",
+  "label_filter": "cnty_nm = 'Los Angeles' AND Years = '2014-2018' AND categry = 4",
+  "label_field": "excs_ER, with NumRate='Rate' for training and NumRate='Number' for scoring",
+  "upstream_input_sha256": {
+    "UCLA_2014-2018_CA_ZIP_Heat_Labels.csv": "00661196f91b9429d3dbdc368d429bc2b4b37956bbc58acf5f289eae5726a548",
+    "..\\heatla_data_0980d9a\\data\\raw\\ucla_excess_er_zip.csv": "bae06ebaa40c2a8d9166a948e06af7ff17098b28936f160c47b456553c5590c1",
+    "part2\\data\\la_base.csv": "0d5a783f51a34c762078688a8b22650992a70ffef9a0c9222dddb0c0cabd3bc0",
+    "part2\\data\\la_augmented.csv": "522dc9838ae11739f3d67c51eb835790438aabfdec1b3438593bca76fc4c2b59",
+    "part2\\experiment_config.json": "04de762eec6f159903e84f0b485662de07d8455b3c012793c0f4d1ea18cfcfc0"
+  },
+  "packaged_file_sha256": {
+    "data/la_augmented.csv": "4e1358c778b628754407a9f59eb78a8059f78c400e0047a08bed7c95e5aaa092",
+    "data/la_base.csv": "86acffb63b60ccc3f984186f3af37a7bd070ff2626b1fe0fc043d9a346713c80",
+    "README.md": "25bc476bff2e4dd64106978274b1139995ef04ecc4605f9f2020e400409757d4",
+    "reference/metrics.csv": "eddfc323ecbc76243ea42732eabc0040cfe19ee4c26589116f434edb265e35aa",
+    "reference/predictions_oof.csv": "1ced2adf247839ec3776c8c05c1c45b42a9c2cfc366783925e2b0b4b205dfeea",
+    "requirements.txt": "a12c333ea57f98206dddb8eacbb320283157fee3d252dee8a9aa3ef663582917",
+    "setup4_config.json": "c4fc6c41b8283fe1d24d5d640ae01766b6c6751a83314d96e10ddcbc8ef3edfc",
+    "train_setup4.py": "1e0baf25b3f837c56874e5acc7d2d0571b4b41277e6f0a8c563782b448e6395c"
+  },
+  "reference_python": "3.12.14",
+  "reference_dependencies": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "tzdata": "2026.6"
+  }
+}

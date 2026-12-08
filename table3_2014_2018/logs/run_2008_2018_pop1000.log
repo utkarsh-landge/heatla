@@ -1,0 +1,18 @@
+cleaned table: 5624 rows, 1406 ZIPs; all levels of a ZIP in one fold: True
+running la_holdout ...
+running spatial_cv ...
+
+LA holdout, Poisson:
+        config               scope    n     r2  spearman  top10_recall  top20_recall
+     all_level pooled (levels 1-4) 1104  0.794     0.911         0.773         0.765
+     all_level             level 1  276 -0.208     0.299         0.143         0.291
+     all_level             level 2  276  0.067     0.492         0.214         0.436
+     all_level             level 3  276  0.304     0.660         0.250         0.473
+     all_level             level 4  276  0.393     0.771         0.357         0.600
+level_specific pooled (levels 1-4) 1104  0.771     0.909         0.755         0.783
+level_specific             level 1  276 -0.257    -0.116         0.000         0.073
+level_specific             level 2  276  0.055     0.430         0.214         0.345
+level_specific             level 3  276  0.345     0.654         0.393         0.509
+level_specific             level 4  276  0.268     0.766         0.286         0.509
+
+wrote table3_2014_2018/results/ces40_fixed_pop1000/

@@ -1,0 +1,29 @@
+stage,unique_zips,rows
+Raw statewide table (ZIP x heat level),1407,5628
+"After cleaning: label, centroid and population present",1406,5624
+  of which CalEnviroScreen inputs present,1224,4896
+  of which CalEnviroScreen inputs missing (median-imputed in training fold),182,728
+Los Angeles County (LA holdout test set),276,1104
+  of which CalEnviroScreen inputs present,266,1064
+  of which CalEnviroScreen inputs missing,10,40
+Rest of California (LA holdout training set),1130,4520
+  of which CalEnviroScreen inputs present,958,3832
+  of which CalEnviroScreen inputs missing,172,688
+"Detail: some but not all CalEnviroScreen inputs missing, statewide",44,176
+"Detail: some but not all CalEnviroScreen inputs missing, Los Angeles",5,20
+"Detail: all CalEnviroScreen inputs missing, statewide",138,552
+"Detail: all CalEnviroScreen inputs missing, Los Angeles",5,20
+"Detail: CalEnviroScreen percentile present (baseline sample), statewide",1259,5036
+"Detail: CalEnviroScreen percentile present (baseline sample), Los Angeles",269,1076
+Heat level 1: statewide,1406,1406
+Heat level 1: Los Angeles,276,276
+Heat level 1: rest of California,1130,1130
+Heat level 2: statewide,1406,1406
+Heat level 2: Los Angeles,276,276
+Heat level 2: rest of California,1130,1130
+Heat level 3: statewide,1406,1406
+Heat level 3: Los Angeles,276,276
+Heat level 3: rest of California,1130,1130
+Heat level 4: statewide,1406,1406
+Heat level 4: Los Angeles,276,276
+Heat level 4: rest of California,1130,1130

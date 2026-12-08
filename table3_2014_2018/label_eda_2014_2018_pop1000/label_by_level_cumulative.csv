@@ -1,0 +1,9 @@
+region,heat_level,what,zips,mean,sd,min,p25,median,p75,max,cv,mean_days_covered,ratio_to_previous_level
+California,1,published label (cumulative),1406,0.83,0.34,0.0,0.6,0.8,1.0,2.7,0.41,663.0,
+California,2,published label (cumulative),1406,1.74,0.59,0.1,1.4,1.8,2.1,4.8,0.34,749.0,2.1
+California,3,published label (cumulative),1406,3.35,1.01,0.2,2.7,3.4,4.0,7.4,0.3,835.0,1.93
+California,4,published label (cumulative),1406,7.36,4.7,0.2,4.9,6.6,8.5,72.7,0.64,920.0,2.2
+Los Angeles County,1,published label (cumulative),276,0.95,0.26,0.4,0.8,0.9,1.1,1.7,0.28,666.0,
+Los Angeles County,2,published label (cumulative),276,2.02,0.48,0.5,1.7,2.0,2.3,3.2,0.24,765.0,2.13
+Los Angeles County,3,published label (cumulative),276,3.71,0.88,0.7,3.18,3.8,4.3,5.7,0.24,855.0,1.84
+Los Angeles County,4,published label (cumulative),276,6.31,2.01,0.7,4.9,6.3,7.6,12.6,0.32,920.0,1.7

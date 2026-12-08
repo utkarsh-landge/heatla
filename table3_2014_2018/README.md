@@ -97,3 +97,38 @@ What this shows:
 # pop >= 1,000 runs: same command with the *_pop1000 tables and output folders
 .venv/bin/python table3_2014_2018/compare_table3.py
 ```
+
+## Update: the rest of the report on 2014-2018 (Figure 2, Section 3.5, Section 4.4, Table 5)
+
+After Table 3, the remaining analyses that still used the 2008-2018 labels were rerun the same way:
+same scripts and settings, only the label columns replaced.
+
+- `build_level_only.py`: builds the level-4-days target (level 4 minus level 3) from the
+  2014-2018 tables with `scripts/build_member1_level_only_table.py`. No ZIP has a negative value.
+- Six more runs of `scripts/run_member1_statewide.py`, on all ZIPs and on ZIPs with population >= 1,000:
+  `*_no_ed` (asthma and heart-attack ER rates dropped), `*_level_only` and `*_level_only_no_ed`.
+- `compare_sec44_table5.py`: Section 4.4 ablation and Table 5 rows for the published 2008-2018 runs
+  and the 2014-2018 reruns, written to `sec44_table5_comparison.md` / `.csv`. Running it on the
+  published runs reproduces every 2008-2018 number in the report (0.730 -> 0.633, 0.681 -> 0.502,
+  Table 5 rows 0.300/0.647/0.105/0.241, 0.498/0.707/0.148/0.370, 0.254/0.597/0.090/0.286, and 0.535).
+- `label_eda_2014_2018.py`: Figure 2 and the Section 3.5 statistics, by running
+  `scripts/member3_label_eda.py` with only the period-specific values changed (raw file, 920 warm-season
+  days, figure text). Outputs in `label_eda_2014_2018/` (all ZIPs) and, with `--pop1000`,
+  `label_eda_2014_2018_pop1000/`.
+
+Key 2014-2018 values (all 1,675 ZIPs):
+
+| Item | 2008-2018 (published) | 2014-2018 |
+|---|---|---|
+| Level-4 mean, CA / LA | 13.80 / 10.04 | 9.27 / 6.79 |
+| Level-4-days burden, LA / rest of CA | 3.11 / 7.75 | 2.83 / 6.37 |
+| Spearman, level 1 vs level 4 | -0.29 | -0.23 |
+| LA L4 Poisson rho, with / without ER rates | 0.730 / 0.633 | 0.739 / 0.636 |
+| LA L4-days Poisson rho, with / without ER rates | 0.681 / 0.502 | 0.694 / 0.528 |
+| Table 5 statewide CV L4 (index rho, model rho, index top10, model top10) | 0.300, 0.647, 0.105, 0.241 | 0.331, 0.564, 0.120, 0.271 |
+| Table 5 LA transfer L4 days | 0.498, 0.707, 0.148, 0.370 | 0.572, 0.718, 0.222, 0.444 |
+| Table 5 statewide CV L4 days | 0.254, 0.597, 0.090, 0.286 | 0.280, 0.574, 0.113, 0.361 |
+| LA L4 days without ER rates, model vs index rho | 0.535 vs 0.498 | 0.565 vs 0.572 |
+
+Not rerun: the CalEnviroScreen 3.0 comparison (the raw CES 3.0 file is not in the repo) and the
+library scenario of Section 5.3 (`data/raw/heatrisk/sites_libraries.geojson` is not in the repo).

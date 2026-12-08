@@ -1,0 +1,9 @@
+region,heat_level,what,zips,mean,sd,min,p25,median,p75,max,cv,mean_days,share_of_level4_total_pct
+California,1,level 1 and below,1406,0.83,0.34,0.0,0.6,0.8,1.0,2.7,0.41,663.0,11.3
+California,2,level-2 days only,1406,0.92,0.34,0.0,0.7,0.9,1.1,2.3,0.37,86.0,12.4
+California,3,level-3 days only,1406,1.61,0.61,0.0,1.2,1.6,2.0,4.4,0.38,87.0,21.8
+California,4,level-4 days only,1406,4.01,4.55,0.0,1.6,2.9,4.8,71.3,1.13,85.0,54.5
+Los Angeles County,1,level 1 and below,276,0.95,0.26,0.4,0.8,0.9,1.1,1.7,0.28,666.0,15.1
+Los Angeles County,2,level-2 days only,276,1.07,0.28,0.1,0.9,1.1,1.2,2.0,0.26,99.0,16.9
+Los Angeles County,3,level-3 days only,276,1.68,0.51,0.1,1.4,1.7,2.1,2.7,0.3,90.0,26.7
+Los Angeles County,4,level-4 days only,276,2.61,1.43,0.0,1.6,2.4,3.4,8.7,0.55,65.0,41.3

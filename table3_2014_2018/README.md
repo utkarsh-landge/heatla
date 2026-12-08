@@ -132,3 +132,12 @@ Key 2014-2018 values (all 1,675 ZIPs):
 
 Not rerun: the CalEnviroScreen 3.0 comparison (the raw CES 3.0 file is not in the repo) and the
 library scenario of Section 5.3 (`data/raw/heatrisk/sites_libraries.geojson` is not in the repo).
+
+## Limitations check: within-LA level-4-days target (2014-2018)
+
+`la_level4_days_2014_2018.py` reruns `analysis_final/la_label_2014_2018.py` (within-LA, 5 spatial folds,
+rate scoring) with the 2014-2018 level-4-days target (level 4 minus level 3). Output:
+`la_level4_days_2014_2018.csv`. The published level-4 rows reproduce the existing file exactly
+(augmented Poisson R² 0.026 on all 287 ZIPs, 0.408 on ZIPs with at least 1,000 residents). On the
+level-4-days target the augmented Poisson R² is -0.015 on all 287 ZIPs, the value quoted in the
+report's Limitations.

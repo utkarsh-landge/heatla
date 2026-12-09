@@ -1,0 +1,376 @@
+k,method,site,lat,lon,zips_within_2mi,burden_within_2mi
+5,model_poisson,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+5,model_poisson,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+5,model_poisson,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+5,model_poisson,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+5,model_poisson,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+5,model_random_forest,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+5,model_random_forest,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+5,model_random_forest,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+5,model_random_forest,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+5,model_random_forest,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+5,label,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+5,label,Exposition Park - Dr. Mary McLeod Bethune Regional Library,34.014089999999996,-118.30851999999999,6,189.1
+5,label,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+5,label,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+5,label,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+5,population,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+5,population,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+5,population,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+5,population,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+5,population,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+5,disadvantaged,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+5,disadvantaged,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+5,disadvantaged,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+5,disadvantaged,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+5,disadvantaged,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+10,model_poisson,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+10,model_poisson,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+10,model_poisson,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+10,model_poisson,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+10,model_poisson,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+10,model_poisson,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+10,model_poisson,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+10,model_poisson,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+10,model_poisson,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+10,model_poisson,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+10,model_random_forest,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+10,model_random_forest,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+10,model_random_forest,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+10,model_random_forest,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+10,model_random_forest,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+10,model_random_forest,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+10,model_random_forest,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+10,model_random_forest,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+10,model_random_forest,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+10,model_random_forest,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+10,label,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+10,label,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+10,label,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+10,label,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+10,label,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+10,label,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+10,label,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+10,label,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+10,label,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+10,label,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+10,population,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+10,population,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+10,population,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+10,population,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+10,population,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+10,population,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+10,population,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+10,population,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+10,population,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+10,population,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+10,disadvantaged,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+10,disadvantaged,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+10,disadvantaged,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+10,disadvantaged,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+10,disadvantaged,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+10,disadvantaged,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+10,disadvantaged,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+10,disadvantaged,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+10,disadvantaged,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+10,disadvantaged,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+20,model_poisson,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+20,model_poisson,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+20,model_poisson,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+20,model_poisson,Del Aire Park,33.9178,-118.3751,3,92.0
+20,model_poisson,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+20,model_poisson,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+20,model_poisson,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+20,model_poisson,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+20,model_poisson,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+20,model_poisson,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+20,model_poisson,La Puente Library,34.0203,-117.9515,2,101.0
+20,model_poisson,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+20,model_poisson,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+20,model_poisson,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+20,model_poisson,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+20,model_poisson,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+20,model_poisson,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+20,model_poisson,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+20,model_poisson,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+20,model_poisson,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+20,model_random_forest,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+20,model_random_forest,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+20,model_random_forest,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+20,model_random_forest,Del Aire Park,33.9178,-118.3751,3,92.0
+20,model_random_forest,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+20,model_random_forest,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+20,model_random_forest,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+20,model_random_forest,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+20,model_random_forest,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+20,model_random_forest,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+20,model_random_forest,La Puente Library,34.0203,-117.9515,2,101.0
+20,model_random_forest,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+20,model_random_forest,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+20,model_random_forest,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+20,model_random_forest,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+20,model_random_forest,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+20,model_random_forest,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+20,model_random_forest,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+20,model_random_forest,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+20,model_random_forest,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+20,label,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+20,label,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+20,label,Del Aire Park,33.9178,-118.3751,3,92.0
+20,label,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+20,label,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+20,label,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+20,label,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+20,label,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+20,label,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+20,label,La Puente Library,34.0203,-117.9515,2,101.0
+20,label,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+20,label,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+20,label,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+20,label,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+20,label,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+20,label,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+20,label,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+20,label,Southeast Library,33.81535,-118.32019000000001,4,86.2
+20,label,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+20,label,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+20,population,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+20,population,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+20,population,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+20,population,Del Aire Park,33.9178,-118.3751,3,92.0
+20,population,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+20,population,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+20,population,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+20,population,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+20,population,La Puente Library,34.0203,-117.9515,2,101.0
+20,population,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+20,population,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+20,population,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+20,population,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+20,population,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+20,population,San Gabriel Library,34.09575903,-118.099425,3,50.5
+20,population,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+20,population,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+20,population,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+20,population,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+20,population,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+20,disadvantaged,Ascot Branch Library,33.97444000000001,-118.27443000000001,3,193.3
+20,disadvantaged,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+20,disadvantaged,Del Aire Park,33.9178,-118.3751,3,92.0
+20,disadvantaged,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+20,disadvantaged,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+20,disadvantaged,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+20,disadvantaged,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+20,disadvantaged,George Washington Carver Park,33.925639999999994,-118.25054,4,145.79999999999998
+20,disadvantaged,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+20,disadvantaged,La Puente Library,34.0203,-117.9515,2,101.0
+20,disadvantaged,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+20,disadvantaged,Morningside Park Branch Library,33.96068,-118.32789,6,189.20000000000002
+20,disadvantaged,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+20,disadvantaged,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+20,disadvantaged,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+20,disadvantaged,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+20,disadvantaged,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+20,disadvantaged,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+20,disadvantaged,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+20,disadvantaged,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+40,model_poisson,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+40,model_poisson,Baldwin Park Library,34.08839,-117.96537000000001,1,56.5
+40,model_poisson,Canoga Park Branch Library,34.20152999999999,-118.59018,3,56.8
+40,model_poisson,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+40,model_poisson,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+40,model_poisson,Del Aire Park,33.9178,-118.3751,3,92.0
+40,model_poisson,Don Knabe Community Regional Park,33.849940000000004,-118.05904000000001,4,72.10000000000001
+40,model_poisson,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+40,model_poisson,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+40,model_poisson,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+40,model_poisson,El Sereno Branch Library,34.08928,-118.16862000000002,3,56.300000000000004
+40,model_poisson,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+40,model_poisson,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+40,model_poisson,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+40,model_poisson,Helen Keller Park,33.9187,-118.29309999999998,3,93.3
+40,model_poisson,Jesse Owens Park,33.9478,-118.30900000000001,4,182.5
+40,model_poisson,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+40,model_poisson,La Puente Library,34.0203,-117.9515,2,101.0
+40,model_poisson,Lancaster Library,34.69849999999999,-118.1407,1,42.9
+40,model_poisson,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+40,model_poisson,Mona Park,33.922090000000004,-118.2302,3,119.19999999999999
+40,model_poisson,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+40,model_poisson,North Torrance Library ,33.87262943999999,-118.3354392,4,58.5
+40,model_poisson,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+40,model_poisson,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+40,model_poisson,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+40,model_poisson,Pomona Public Library,34.05467794999999,-117.7512013,1,59.1
+40,model_poisson,Potrero Heights Park Community and Senior Center,34.04335716,-118.09442,2,39.7
+40,model_poisson,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+40,model_poisson,Rogers Park,33.96906781,-118.35997620000002,5,123.0
+40,model_poisson,San Gabriel Library,34.09575903,-118.099425,3,50.5
+40,model_poisson,San Pedro Regional Library,33.73557999999999,-118.29284,2,81.69999999999999
+40,model_poisson,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+40,model_poisson,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+40,model_poisson,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+40,model_poisson,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+40,model_poisson,Veteran's Memorial Community Regional Park,34.32509232999999,-118.415507,1,66.0
+40,model_poisson,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+40,model_poisson,West Valley Regional Branch Library,34.193059999999996,-118.54810999999998,2,59.4
+40,model_poisson,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+40,model_random_forest,A C Bilbrew Library,33.91612363,-118.27207699999998,3,97.9
+40,model_random_forest,Asian Community Center,33.90287,-118.30389000000001,3,65.5
+40,model_random_forest,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+40,model_random_forest,Baldwin Park Library,34.08839,-117.96537000000001,1,56.5
+40,model_random_forest,Canoga Park Branch Library,34.20152999999999,-118.59018,3,56.8
+40,model_random_forest,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+40,model_random_forest,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+40,model_random_forest,Del Aire Park,33.9178,-118.3751,3,92.0
+40,model_random_forest,Don Knabe Community Regional Park,33.849940000000004,-118.05904000000001,4,72.10000000000001
+40,model_random_forest,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+40,model_random_forest,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+40,model_random_forest,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+40,model_random_forest,El Sereno Branch Library,34.08928,-118.16862000000002,3,56.300000000000004
+40,model_random_forest,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+40,model_random_forest,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+40,model_random_forest,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+40,model_random_forest,Jesse Owens Park,33.9478,-118.30900000000001,4,182.5
+40,model_random_forest,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+40,model_random_forest,La Puente Library,34.0203,-117.9515,2,101.0
+40,model_random_forest,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+40,model_random_forest,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+40,model_random_forest,North Torrance Library ,33.87262943999999,-118.3354392,4,58.5
+40,model_random_forest,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+40,model_random_forest,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+40,model_random_forest,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+40,model_random_forest,Pomona Public Library,34.05467794999999,-117.7512013,1,59.1
+40,model_random_forest,Potrero Heights Park Community and Senior Center,34.04335716,-118.09442,2,39.7
+40,model_random_forest,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+40,model_random_forest,Rogers Park,33.96906781,-118.35997620000002,5,123.0
+40,model_random_forest,San Gabriel Library,34.09575903,-118.099425,3,50.5
+40,model_random_forest,San Pedro Regional Library,33.73557999999999,-118.29284,2,81.69999999999999
+40,model_random_forest,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+40,model_random_forest,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+40,model_random_forest,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+40,model_random_forest,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+40,model_random_forest,Van Nuys Branch Library,34.18401000000001,-118.44580000000002,3,86.9
+40,model_random_forest,Veteran's Memorial Community Regional Park,34.32509232999999,-118.415507,1,66.0
+40,model_random_forest,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+40,model_random_forest,West Valley Regional Branch Library,34.193059999999996,-118.54810999999998,2,59.4
+40,model_random_forest,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+40,label,A C Bilbrew Library,33.91612363,-118.27207699999998,3,97.9
+40,label,Asian Community Center,33.90287,-118.30389000000001,3,65.5
+40,label,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+40,label,Baldwin Park Library,34.08839,-117.96537000000001,1,56.5
+40,label,Canoga Park Branch Library,34.20152999999999,-118.59018,3,56.8
+40,label,Claremont Helen Renwick Library,34.09589999999999,-117.716,1,52.7
+40,label,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+40,label,Del Aire Park,33.9178,-118.3751,3,92.0
+40,label,Don Knabe Community Regional Park,33.849940000000004,-118.05904000000001,4,72.10000000000001
+40,label,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+40,label,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+40,label,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+40,label,El Sereno Branch Library,34.08928,-118.16862000000002,3,56.300000000000004
+40,label,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+40,label,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+40,label,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+40,label,Jesse Owens Park,33.9478,-118.30900000000001,4,182.5
+40,label,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+40,label,La Puente Library,34.0203,-117.9515,2,101.0
+40,label,Ladera Park,33.986124,-118.35952050000002,4,114.0
+40,label,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+40,label,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+40,label,North Torrance Library ,33.87262943999999,-118.3354392,4,58.5
+40,label,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+40,label,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+40,label,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+40,label,Platt Branch Library,34.18635,-118.64172,2,47.7
+40,label,Pomona Public Library,34.05467794999999,-117.7512013,1,59.1
+40,label,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+40,label,San Gabriel Library,34.09575903,-118.099425,3,50.5
+40,label,San Pedro Regional Library,33.73557999999999,-118.29284,2,81.69999999999999
+40,label,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+40,label,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+40,label,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+40,label,Southeast Library,33.81535,-118.32019000000001,4,86.2
+40,label,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+40,label,Veteran's Memorial Community Regional Park,34.32509232999999,-118.415507,1,66.0
+40,label,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+40,label,West Valley Regional Branch Library,34.193059999999996,-118.54810999999998,2,59.4
+40,label,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+40,population,A C Bilbrew Library,33.91612363,-118.27207699999998,3,97.9
+40,population,Asian Community Center,33.90287,-118.30389000000001,3,65.5
+40,population,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+40,population,Baldwin Park Library,34.08839,-117.96537000000001,1,56.5
+40,population,Canoga Park Branch Library,34.20152999999999,-118.59018,3,56.8
+40,population,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+40,population,Dee Hardison Sports Center,33.826919999999994,-118.325881,4,82.2
+40,population,Del Aire Park,33.9178,-118.3751,3,92.0
+40,population,Don Knabe Community Regional Park,33.849940000000004,-118.05904000000001,4,72.10000000000001
+40,population,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+40,population,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+40,population,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+40,population,El Sereno Branch Library,34.08928,-118.16862000000002,3,56.300000000000004
+40,population,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+40,population,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+40,population,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+40,population,Jesse Owens Park,33.9478,-118.30900000000001,4,182.5
+40,population,Junipero Serra Branch Library,34.00164999999999,-118.27466,5,176.20000000000002
+40,population,La Puente Library,34.0203,-117.9515,2,101.0
+40,population,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+40,population,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+40,population,North Torrance Library ,33.87262943999999,-118.3354392,4,58.5
+40,population,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+40,population,Palms - Rancho Park Branch Library,34.03383,-118.41797999999999,5,62.8
+40,population,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+40,population,Potrero Heights Park Community and Senior Center,34.04335716,-118.09442,2,39.7
+40,population,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+40,population,Rogers Park,33.96906781,-118.35997620000002,5,123.0
+40,population,San Gabriel Library,34.09575903,-118.099425,3,50.5
+40,population,San Pedro Regional Library,33.73557999999999,-118.29284,2,81.69999999999999
+40,population,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+40,population,South Whittier Library,33.92423388,-118.02449199999998,4,86.5
+40,population,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+40,population,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+40,population,Veteran's Memorial Community Regional Park,34.32509232999999,-118.415507,1,66.0
+40,population,Washington Irving Branch Library,34.04014999999998,-118.32889999999999,4,149.7
+40,population,West Los Angeles Regional Library,34.04586,-118.44999,6,49.0
+40,population,West Valley Regional Branch Library,34.193059999999996,-118.54810999999998,2,59.4
+40,population,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0
+40,population,Woodland Hills Branch Library,34.16805999999999,-118.61074999999998,2,47.3
+40,disadvantaged,A C Bilbrew Library,33.91612363,-118.27207699999998,3,97.9
+40,disadvantaged,Adventure Park,33.94233425000001,-118.03682230000001,3,64.4
+40,disadvantaged,Alondra Community Regional Park,33.88098467,-118.3343096,4,64.9
+40,disadvantaged,Asian Community Center,33.90287,-118.30389000000001,3,65.5
+40,disadvantaged,Atwater Village Branch Library,34.12022,-118.25933000000002,5,93.9
+40,disadvantaged,Baldwin Hills Branch Library,34.02808999999999,-118.3526,3,127.10000000000001
+40,disadvantaged,Baldwin Park Library,34.08839,-117.96537000000001,1,56.5
+40,disadvantaged,Canoga Park Branch Library,34.20152999999999,-118.59018,3,56.8
+40,disadvantaged,Claremont Helen Renwick Library,34.09589999999999,-117.716,1,52.7
+40,disadvantaged,Clifton M. Brakensiek Library,33.882450000000006,-118.12150000000001,1,64.8
+40,disadvantaged,Del Aire Park,33.9178,-118.3751,3,92.0
+40,disadvantaged,Don Knabe Community Regional Park,33.849940000000004,-118.05904000000001,4,72.10000000000001
+40,disadvantaged,East Los Angeles Service Center,34.037143999999984,-118.17930299999999,3,124.30000000000001
+40,disadvantaged,East Rancho Dominguez Community Center and Park,33.89477,-118.19271,2,85.3
+40,disadvantaged,El Monte Library,34.07249999999999,-118.02889999999998,2,53.3
+40,disadvantaged,El Sereno Branch Library,34.08928,-118.16862000000002,3,56.300000000000004
+40,disadvantaged,Exposition Park - Dr. Mary McLeod Bethune Regional Library,34.014089999999996,-118.30851999999999,6,189.1
+40,disadvantaged,Felipe de Neve Branch Library,34.063479999999984,-118.28439,10,219.60000000000002
+40,disadvantaged,Franklin D. Roosevelt park,33.96974,-118.24274,4,197.4
+40,disadvantaged,Granada Hills Branch Library,34.264019999999995,-118.49765000000001,2,85.3
+40,disadvantaged,Jesse Owens Park,33.9478,-118.30900000000001,4,182.5
+40,disadvantaged,La Puente Library,34.0203,-117.9515,2,101.0
+40,disadvantaged,Little Tokyo Branch Library,34.05012999999999,-118.24378,8,113.80000000000001
+40,disadvantaged,Los Nietos Community and Senior Center,33.9642966029545,-118.06753262564607,1,25.0
+40,disadvantaged,Mary M. Bethune Park,33.98434129999999,-118.2533153,3,171.2
+40,disadvantaged,North Hollywood Amelia Earhart Regional Library,34.16580999999999,-118.37944000000002,6,114.6
+40,disadvantaged,Pacoima Branch Library,34.26151999999999,-118.42953000000001,3,127.7
+40,disadvantaged,Panorama City Branch Library,34.22195000000001,-118.44656999999998,2,100.1
+40,disadvantaged,Pomona Public Library,34.05467794999999,-117.7512013,1,59.1
+40,disadvantaged,Potrero Heights Park Community and Senior Center,34.04335716,-118.09442,2,39.7
+40,disadvantaged,Rancho Dominguez AJCC (KRA),33.850082609999994,-118.208506,1,73.2
+40,disadvantaged,Rogers Park,33.96906781,-118.35997620000002,5,123.0
+40,disadvantaged,Roy Campanella Park,33.89837074,-118.260208,3,67.9
+40,disadvantaged,Slawson AJCC,33.99055935999999,-118.16817929999999,3,79.8
+40,disadvantaged,South El Monte Senior Center ,34.04713,-118.0466,1,25.7
+40,disadvantaged,Southeast LA Comprehensive AJCC,33.94274348,-118.1953866,2,106.5
+40,disadvantaged,Sun Valley Branch Library,34.21505,-118.37105,2,83.1
+40,disadvantaged,Van Nuys Branch Library,34.18401000000001,-118.44580000000002,3,86.9
+40,disadvantaged,West Valley Regional Branch Library,34.193059999999996,-118.54810999999998,2,59.4
+40,disadvantaged,Will & Ariel Durant Branch Library,34.09755999999999,-118.34562,4,77.0

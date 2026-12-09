@@ -1,0 +1,47 @@
+ k              method  burden_covered_pct  population_covered_pct  disadvantaged_covered_pct  zips_covered
+ 5       model_poisson                13.9                    12.2                       24.0          28.0
+ 5 model_random_forest                13.6                    12.6                       24.7          28.0
+ 5               label                14.1                    12.1                       23.6          29.0
+ 5          population                13.5                    12.9                       23.1          31.0
+ 5       disadvantaged                13.7                    12.6                       24.7          28.0
+ 5     random_mean_100                 5.7                     5.3                        8.0          14.1
+10       model_poisson                23.0                    20.6                       39.0          45.0
+10 model_random_forest                23.0                    20.6                       39.0          45.0
+10               label                23.0                    20.6                       39.0          45.0
+10          population                21.8                    20.8                       36.3          47.0
+10       disadvantaged                22.4                    19.9                       40.1          42.0
+10     random_mean_100                10.2                     9.6                       13.4          25.5
+20       model_poisson                36.3                    33.1                       55.8          74.0
+20 model_random_forest                36.2                    33.6                       54.9          76.0
+20               label                36.4                    32.7                       55.1          76.0
+20          population                35.4                    34.1                       51.3          80.0
+20       disadvantaged                35.2                    31.7                       61.1          68.0
+20     random_mean_100                19.1                    17.9                       25.5          47.1
+40       model_poisson                54.9                    51.7                       77.5         122.0
+40 model_random_forest                54.9                    52.0                       79.0         123.0
+40               label                55.3                    51.4                       77.3         122.0
+40          population                54.4                    52.1                       76.0         126.0
+40       disadvantaged                51.4                    47.0                       83.0         111.0
+40     random_mean_100                32.9                    31.3                       42.7          82.5
+{
+  "radius_mi": 2.0,
+  "budgets": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "n_zips": 287,
+  "n_sites": 153,
+  "n_disadvantaged_zips": 101,
+  "n_zips_missing_ces": 14,
+  "ceiling_all_153_centers": {
+    "burden_covered_pct": 70.3232389927669,
+    "population_covered_pct": 68.67567154821403,
+    "disadvantaged_covered_pct": 82.96363795394282,
+    "zips_covered": 183
+  },
+  "random_seed": 42,
+  "n_random": 100,
+  "scored_on": "real UCLA 2014-2018 level-4 excess_er_number"
+}

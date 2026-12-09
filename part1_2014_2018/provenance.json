@@ -1,0 +1,16 @@
+{
+  "built": "2026-11-29",
+  "label_layer": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/zip_ER/FeatureServer/0",
+  "label_where": "Years = '2014-2018' AND categry = 4",
+  "label_fields": "excs_ER with NumRate='Rate' -> excess_er_rate_per_10k, NumRate='Number' -> excess_er_number; popultn -> population; cnty_nm -> county",
+  "label_raw_file": "ucla_2014_2018_level4_raw.csv",
+  "label_raw_rows": 3372,
+  "label_raw_sha256": "6a19613779dc6125461945ded4f042d7ebd1e5d6a9f873a4357818828b9a4e2f",
+  "note": "Downloaded directly from the public layer; the teammate's UCLA_2014-2018_CA_ZIP_Heat_Labels.csv was not available, so its sha256 in Setup 4 provenance.json cannot be checked against this file.",
+  "features_file": "data/corrected/model_table_ca_corrected.csv",
+  "features_sha256": "9f78a31ed12b4f810619bc326766a74be8408f4855221620816160c5e00304f4",
+  "zips_in_labels": 1686,
+  "zips_without_features": 0,
+  "zips_dropped_missing_label_latlon_or_population": 11,
+  "zips_written": 1675
+}

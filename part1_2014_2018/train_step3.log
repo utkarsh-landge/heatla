@@ -1,0 +1,53 @@
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: divide by zero encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: overflow encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: invalid value encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: divide by zero encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: overflow encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: invalid value encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: divide by zero encountered in matmul
+  return X @ self.coef_ + self.intercept_
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: overflow encountered in matmul
+  return X @ self.coef_ + self.intercept_
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: invalid value encountered in matmul
+  return X @ self.coef_ + self.intercept_
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: divide by zero encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: overflow encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:165: RuntimeWarning: invalid value encountered in matmul
+  raw_prediction = X @ weights + intercept
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: divide by zero encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: overflow encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py:295: RuntimeWarning: invalid value encountered in matmul
+  grad[:n_features] = X.T @ grad_pointwise + l2_reg_strength * weights
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: divide by zero encountered in matmul
+  return X @ self.coef_ + self.intercept_
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: overflow encountered in matmul
+  return X @ self.coef_ + self.intercept_
+/Users/utkarsh/heatla/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:345: RuntimeWarning: invalid value encountered in matmul
+  return X @ self.coef_ + self.intercept_
+train ZIPs outside LA: 1388   test ZIPs in LA: 287
+                   model features target   n    r2   mae  spearman  top10_found  top10_k
+                 poisson   base11   rate 287 0.043 1.635     0.744           14       29
+                 poisson   base11  count 287 0.899 3.388     0.965           23       29
+           random_forest   base11   rate 287 0.107 1.622     0.781           13       29
+           random_forest   base11  count 287 0.925 3.323     0.971           24       29
+       gradient_boosting   base11   rate 287 0.116 1.656     0.746           14       29
+       gradient_boosting   base11  count 287 0.927 3.335     0.967           23       29
+    poisson_no_er_inputs    base9   rate 287 0.034 1.817     0.618            9       29
+    poisson_no_er_inputs    base9  count 287 0.889 3.943     0.949           23       29
+         population_only     none  count 287 0.837 5.166     0.912           22       29
+   calenviroscreen_index    index   rate 273   NaN   NaN     0.674            9       27
+   calenviroscreen_index    index  count 273   NaN   NaN     0.568            7       27
+poisson_same_zips_as_ces   base11   rate 273 0.432 1.077     0.762           14       27
+
+LA ZIPs with fewer than 1,000 residents: 11 (these distort rate metrics)
+written to part1_2014_2018/

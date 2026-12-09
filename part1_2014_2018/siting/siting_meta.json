@@ -1,0 +1,22 @@
+{
+  "radius_mi": 2.0,
+  "budgets": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "n_zips": 287,
+  "n_sites": 153,
+  "n_disadvantaged_zips": 101,
+  "n_zips_missing_ces": 14,
+  "ceiling_all_153_centers": {
+    "burden_covered_pct": 70.3232389927669,
+    "population_covered_pct": 68.67567154821403,
+    "disadvantaged_covered_pct": 82.96363795394282,
+    "zips_covered": 183
+  },
+  "random_seed": 42,
+  "n_random": 100,
+  "scored_on": "real UCLA 2014-2018 level-4 excess_er_number"
+}

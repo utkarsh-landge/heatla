@@ -1,0 +1,395 @@
+{
+ "data": "/Users/utkarsh/Downloads/HEATLA_Part2_Setup4_2014-2018/data",
+ "n": 287,
+ "folds": {
+  "0": 100,
+  "1": 57,
+  "2": 70,
+  "3": 48,
+  "4": 12
+ },
+ "lasso": {
+  "11_features": {
+   "alpha": 0.7719689464956269,
+   "n_terms": 77,
+   "n_nonzero": 1,
+   "main_effects_per_sd": {
+    "PM2.5": 0.0,
+    "Ozone": -0.0,
+    "Asthma ER rate": 0.6143,
+    "Heart-attack ER rate": 0.0,
+    "Poverty": 0.0,
+    "Age 65+": -0.0,
+    "Education": 0.0,
+    "Linguistic isolation": -0.0,
+    "Unemployment": 0.0,
+    "Housing burden": 0.0,
+    "Population density": -0.0
+   },
+   "nonzero_terms": [
+    [
+     "Asthma ER rate",
+     0.614
+    ]
+   ]
+  },
+  "15_features": {
+   "alpha": 0.8678552364066906,
+   "n_terms": 135,
+   "n_nonzero": 1,
+   "main_effects_per_sd": {
+    "PM2.5": 0.0,
+    "Ozone": -0.0,
+    "Asthma ER rate": 0.5184,
+    "Heart-attack ER rate": 0.0,
+    "Poverty": 0.0,
+    "Age 65+": -0.0,
+    "Education": 0.0,
+    "Linguistic isolation": 0.0,
+    "Unemployment": 0.0,
+    "Housing burden": 0.0,
+    "Population density": -0.0,
+    "Renter share": 0.0,
+    "No-vehicle households": -0.0,
+    "Uninsured share": 0.0,
+    "Construction-worker share": 0.0
+   },
+   "nonzero_terms": [
+    [
+     "Asthma ER rate",
+     0.518
+    ]
+   ]
+  }
+ },
+ "pfi": {
+  "15_features": {
+   "poisson": {
+    "PM2.5": {
+     "mae_increase": 0.04272119455179002,
+     "r2_drop": 0.003257924637166443
+    },
+    "Ozone": {
+     "mae_increase": -0.011819155365981857,
+     "r2_drop": -0.001286680687416451
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.38742910667735536,
+     "r2_drop": 0.038833749892053376
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.03013937846675036,
+     "r2_drop": 0.0031002095324811478
+    },
+    "Poverty": {
+     "mae_increase": 0.005527299130775587,
+     "r2_drop": -0.0001733083515416597
+    },
+    "Age 65+": {
+     "mae_increase": 0.09343578682777977,
+     "r2_drop": 0.008188269375847762
+    },
+    "Education": {
+     "mae_increase": -0.004443841221658714,
+     "r2_drop": -0.0001397397577906003
+    },
+    "Linguistic isolation": {
+     "mae_increase": 0.08455236765222728,
+     "r2_drop": 0.013797776914795848
+    },
+    "Unemployment": {
+     "mae_increase": -0.011009050859970842,
+     "r2_drop": -0.0005967511862114526
+    },
+    "Housing burden": {
+     "mae_increase": -0.00221118158373581,
+     "r2_drop": 0.0004557580664712066
+    },
+    "Population density": {
+     "mae_increase": 0.04988260784866152,
+     "r2_drop": 0.011621427328520909
+    },
+    "Renter share": {
+     "mae_increase": 0.013601930015100584,
+     "r2_drop": 0.0037438808548235824
+    },
+    "No-vehicle households": {
+     "mae_increase": 0.03485904820993259,
+     "r2_drop": -0.009943380383746309
+    },
+    "Uninsured share": {
+     "mae_increase": 0.03805860178199391,
+     "r2_drop": -0.007051803346679146
+    },
+    "Construction-worker share": {
+     "mae_increase": 0.09976764420463656,
+     "r2_drop": 0.0031494384817049737
+    }
+   },
+   "random_forest": {
+    "PM2.5": {
+     "mae_increase": -0.011969081927170723,
+     "r2_drop": -0.0006551190345625948
+    },
+    "Ozone": {
+     "mae_increase": 0.006394060529159963,
+     "r2_drop": -0.0053466882405995815
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.862165138040112,
+     "r2_drop": 0.08043074003383548
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.015895109587276676,
+     "r2_drop": 0.0017575952515648256
+    },
+    "Poverty": {
+     "mae_increase": 0.0017821473311178024,
+     "r2_drop": -0.0007960491745864374
+    },
+    "Age 65+": {
+     "mae_increase": 0.03388651626351456,
+     "r2_drop": -0.00025309480892900515
+    },
+    "Education": {
+     "mae_increase": 4.615755614872291e-05,
+     "r2_drop": -0.00021044087151345588
+    },
+    "Linguistic isolation": {
+     "mae_increase": 0.003592836629624204,
+     "r2_drop": -0.000374097306752943
+    },
+    "Unemployment": {
+     "mae_increase": 0.0071254989873978,
+     "r2_drop": 0.0012784144791540377
+    },
+    "Housing burden": {
+     "mae_increase": -0.001149605191427456,
+     "r2_drop": -7.40411479735729e-05
+    },
+    "Population density": {
+     "mae_increase": 0.06773149790150475,
+     "r2_drop": 0.038940661317701034
+    },
+    "Renter share": {
+     "mae_increase": 0.01678944927456092,
+     "r2_drop": 0.007902268250463274
+    },
+    "No-vehicle households": {
+     "mae_increase": 0.006985469123791336,
+     "r2_drop": 0.0009599627876375599
+    },
+    "Uninsured share": {
+     "mae_increase": 0.008481708339408728,
+     "r2_drop": -0.003264043279268434
+    },
+    "Construction-worker share": {
+     "mae_increase": 0.0247361308371585,
+     "r2_drop": -0.008531053990971977
+    }
+   },
+   "gradient_boosting": {
+    "PM2.5": {
+     "mae_increase": 0.001214146014431701,
+     "r2_drop": -0.001843796919530228
+    },
+    "Ozone": {
+     "mae_increase": -0.010359656372413201,
+     "r2_drop": -0.016532018776786478
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.7352660244226958,
+     "r2_drop": 0.05927131127472671
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.02584385419980044,
+     "r2_drop": 0.0035503910254794245
+    },
+    "Poverty": {
+     "mae_increase": 0.02006708590177949,
+     "r2_drop": 0.0005806563015323385
+    },
+    "Age 65+": {
+     "mae_increase": 0.07845448997557476,
+     "r2_drop": -0.042139039053458366
+    },
+    "Education": {
+     "mae_increase": 0.02508846576332875,
+     "r2_drop": 0.009657690089594074
+    },
+    "Linguistic isolation": {
+     "mae_increase": 0.013685249452570167,
+     "r2_drop": 0.0019894591090469007
+    },
+    "Unemployment": {
+     "mae_increase": 0.005128647733305857,
+     "r2_drop": -0.0029545248310315635
+    },
+    "Housing burden": {
+     "mae_increase": 0.006660755449861886,
+     "r2_drop": 0.0007989478714833361
+    },
+    "Population density": {
+     "mae_increase": 0.1966136906677748,
+     "r2_drop": 0.19886429258725422
+    },
+    "Renter share": {
+     "mae_increase": 0.06232119878338919,
+     "r2_drop": 0.054832250322332014
+    },
+    "No-vehicle households": {
+     "mae_increase": 0.06387054362019352,
+     "r2_drop": 0.15685107404056034
+    },
+    "Uninsured share": {
+     "mae_increase": -0.039388416427863636,
+     "r2_drop": -0.07021291132557972
+    },
+    "Construction-worker share": {
+     "mae_increase": 0.07873322999913443,
+     "r2_drop": 0.09851438780614788
+    }
+   }
+  },
+  "11_features": {
+   "poisson": {
+    "PM2.5": {
+     "mae_increase": 0.05513233897735384,
+     "r2_drop": 0.0035634020293711633
+    },
+    "Ozone": {
+     "mae_increase": -0.005609914992358202,
+     "r2_drop": -0.0006307046683487794
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.45474281697218044,
+     "r2_drop": 0.049395297402147494
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.04492621477142934,
+     "r2_drop": 0.004805217951130099
+    },
+    "Poverty": {
+     "mae_increase": 0.011979878885456725,
+     "r2_drop": -0.00031576370809981055
+    },
+    "Age 65+": {
+     "mae_increase": 0.05159991526376972,
+     "r2_drop": 0.003616803566164685
+    },
+    "Education": {
+     "mae_increase": 0.05847880056185358,
+     "r2_drop": 0.0047029938791710675
+    },
+    "Linguistic isolation": {
+     "mae_increase": 0.023203089587588214,
+     "r2_drop": 0.006281725732546163
+    },
+    "Unemployment": {
+     "mae_increase": -0.011473349676197035,
+     "r2_drop": -0.0008271072958345632
+    },
+    "Housing burden": {
+     "mae_increase": 0.0027875289855004994,
+     "r2_drop": -0.0005341429306068578
+    },
+    "Population density": {
+     "mae_increase": 0.013200442072908382,
+     "r2_drop": 0.0069026086559869065
+    }
+   },
+   "random_forest": {
+    "PM2.5": {
+     "mae_increase": -0.0013110165509414747,
+     "r2_drop": 0.006974624927538999
+    },
+    "Ozone": {
+     "mae_increase": 0.006468462302763947,
+     "r2_drop": -0.008640706959801406
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.9331214316279928,
+     "r2_drop": 0.10404519889930576
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.02605536088985229,
+     "r2_drop": 0.003123118112809433
+    },
+    "Poverty": {
+     "mae_increase": 0.0027827081027115732,
+     "r2_drop": -0.0002551314910084686
+    },
+    "Age 65+": {
+     "mae_increase": 0.03673107049512653,
+     "r2_drop": -0.00236312927729015
+    },
+    "Education": {
+     "mae_increase": -0.0022637193074055762,
+     "r2_drop": -0.00023898293764331127
+    },
+    "Linguistic isolation": {
+     "mae_increase": -0.004751484274468434,
+     "r2_drop": -0.0010048848301354462
+    },
+    "Unemployment": {
+     "mae_increase": 0.000340398933109831,
+     "r2_drop": 0.002061504869792096
+    },
+    "Housing burden": {
+     "mae_increase": -0.0012690466272660631,
+     "r2_drop": 0.0008205695111180178
+    },
+    "Population density": {
+     "mae_increase": 0.045425890210383305,
+     "r2_drop": 0.04657292564479834
+    }
+   },
+   "gradient_boosting": {
+    "PM2.5": {
+     "mae_increase": 0.007128823588739626,
+     "r2_drop": 0.01084540258843601
+    },
+    "Ozone": {
+     "mae_increase": -0.0015930127352284265,
+     "r2_drop": -0.03960066852765894
+    },
+    "Asthma ER rate": {
+     "mae_increase": 0.8355394808190816,
+     "r2_drop": 0.07253180134373881
+    },
+    "Heart-attack ER rate": {
+     "mae_increase": 0.06206690919970917,
+     "r2_drop": 0.004475845614234019
+    },
+    "Poverty": {
+     "mae_increase": 0.006484843681632235,
+     "r2_drop": -0.0020786670850853175
+    },
+    "Age 65+": {
+     "mae_increase": 0.10698651563295897,
+     "r2_drop": -0.019249531313467988
+    },
+    "Education": {
+     "mae_increase": 0.07217448850671151,
+     "r2_drop": 0.011253139839514398
+    },
+    "Linguistic isolation": {
+     "mae_increase": 0.006729160271518292,
+     "r2_drop": -0.008455395064454618
+    },
+    "Unemployment": {
+     "mae_increase": 0.005253608644662481,
+     "r2_drop": -0.0012142068953146818
+    },
+    "Housing burden": {
+     "mae_increase": 0.016506073485565688,
+     "r2_drop": 0.0018160932167098829
+    },
+    "Population density": {
+     "mae_increase": 0.006954191603997437,
+     "r2_drop": -0.038157896708376604
+    }
+   }
+  }
+ }
+}

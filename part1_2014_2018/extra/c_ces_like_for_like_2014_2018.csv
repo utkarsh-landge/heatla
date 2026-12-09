@@ -1,0 +1,5 @@
+ranker,n,spearman,top10_found,top10_k
+"Poisson, 11 inputs",273,0.7621732433184485,14,27
+"Poisson, without the 2 ER inputs",273,0.6533151164193512,9,27
+Random forest,273,0.7879588620689507,13,27
+CalEnviroScreen index,273,0.674452528015028,9,27

@@ -1,0 +1,9 @@
+region,heat_level,zips,level_only_mean,level_only_sd,level_only_min,level_only_max,negative_values,zero_values,cumulative_mean,cumulative_sd
+California,1,1406,0.83,0.34,0.0,2.7,0,2,0.83,0.34
+California,2,1406,0.92,0.34,0.0,2.3,0,6,1.74,0.59
+California,3,1406,1.61,0.61,0.0,4.4,0,5,3.35,1.01
+California,4,1406,4.01,4.55,0.0,71.3,0,21,7.36,4.7
+Los Angeles County,1,276,0.95,0.26,0.4,1.7,0,0,0.95,0.26
+Los Angeles County,2,276,1.07,0.28,0.1,2.0,0,0,2.02,0.48
+Los Angeles County,3,276,1.68,0.51,0.1,2.7,0,0,3.71,0.88
+Los Angeles County,4,276,2.61,1.43,0.0,8.7,0,5,6.31,2.01

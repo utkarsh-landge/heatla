@@ -1,0 +1,23 @@
+{
+  "built": "2026-12-08",
+  "layer": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/zip_ER/FeatureServer/0",
+  "where": "Years = '2014-2018'",
+  "raw_rows": 13488,
+  "raw_sha256": "cd914e8bd4cb358b269e1ff7d0aa9aea64595760f99ce3d1af4596af2de6fce8",
+  "source_table": "data/processed/model_table_ca_ces40_fixed.csv",
+  "source_sha256": "ac154a596deb34261ae5d6b2aff0a18d7bf37abe9ede1639352356a48cf1967b",
+  "rows": 6744,
+  "rows_missing_2014_2018_rate": 0,
+  "rows_population_identical_to_2008_2018_table": 6744,
+  "n_heat_days_level4_values": [
+    920
+  ],
+  "output": "table3_2014_2018/model_table_ca_ces40_fixed_2014_2018.csv",
+  "output_sha256": "c39b5c9e72e685d540fb2d9432769bbb5a9c7420776b44df354be15d18369207",
+  "changed_columns": [
+    "years",
+    "excess_er_rate_per_10k",
+    "excess_er_number",
+    "n_heat_days"
+  ]
+}

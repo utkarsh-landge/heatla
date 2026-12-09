@@ -1,0 +1,33 @@
+ZIPs total 1675 | outside LA 1388 | in LA 287
+Setup 4 la_base: 287 rows, years ['2014-2018'], level [4]
+LA ZIPs only in ours: none | only in Setup 4: none
+  population                   mismatches: 0
+  excess_er_rate_per_10k       mismatches: 0
+  excess_er_number             mismatches: 0
+  pm25                         mismatches: 0
+  ozone                        mismatches: 0
+  asthma_ed_per10k             mismatches: 0
+  cardiovascular_ed_per10k     mismatches: 0
+  poverty_pct                  mismatches: 0
+  elderly65_pct                mismatches: 0
+  edu_lt_hs_pct                mismatches: 0
+  ling_isol_pct                mismatches: 0
+  unemployment_pct             mismatches: 0
+  housing_burden_pct           mismatches: 0
+  pop_density_per_sqmi         mismatches: 0
+any value <= -999: False
+missing values per feature (statewide | LA):
+  pm25                          337 |  11
+  ozone                         337 |  11
+  asthma_ed_per10k              337 |  11
+  cardiovascular_ed_per10k      337 |  11
+  poverty_pct                   343 |  13
+  elderly65_pct                 337 |  11
+  edu_lt_hs_pct                 343 |  13
+  ling_isol_pct                 371 |  15
+  unemployment_pct              372 |  13
+  housing_burden_pct            351 |  14
+  pop_density_per_sqmi            0 |   0
+  ces4_percentile               349 |  14
+population < 1,000: statewide 269 | LA 11
+missing label values: rate 0 | count 0

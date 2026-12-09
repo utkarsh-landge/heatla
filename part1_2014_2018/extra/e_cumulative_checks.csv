@@ -1,0 +1,11 @@
+period,check,value
+2008-2018,ZIPs,287
+2008-2018,rate rises at every level (L1<=L2<=L3<=L4),287
+2008-2018,day count rises at every level,287
+2008-2018,level-4 day count equals all warm-season days (2024),287
+2008-2018,distinct level-4 day counts,1
+2014-2018,ZIPs,287
+2014-2018,rate rises at every level (L1<=L2<=L3<=L4),287
+2014-2018,day count rises at every level,287
+2014-2018,level-4 day count equals all warm-season days (920),287
+2014-2018,distinct level-4 day counts,1

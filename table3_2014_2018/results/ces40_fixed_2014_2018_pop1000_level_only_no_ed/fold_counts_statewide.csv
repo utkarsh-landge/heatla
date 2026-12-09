@@ -1,0 +1,11 @@
+fold,unique_zips,rows,rows_per_level,zips_missing_ces,la_county_zips,n_counties,largest_counties,centroid_lat,centroid_lon
+0,96,384,96,21,0,14,San Joaquin (25); Stanislaus (22); Merced (14),37.817,-120.797
+1,338,1352,338,14,267,4,Los Angeles (267); Orange (42); Ventura (21),34.072,-118.278
+2,72,288,72,19,0,9,Sonoma (26); Mendocino (11); Lake (11),38.655,-122.763
+3,90,360,90,21,0,7,Fresno (45); Tulare (20); Madera (8),36.563,-119.49
+4,136,544,136,17,0,4,San Diego (98); Riverside (24); Imperial (9),33.09,-116.753
+5,56,224,56,22,0,7,Humboldt (17); Shasta (15); Siskiyou (12),40.86,-122.959
+6,254,1016,254,19,0,13,Santa Clara (56); Alameda (47); Contra Costa (37),37.551,-122.075
+7,136,544,136,25,0,16,Sacramento (45); Placer (21); El Dorado (15),38.999,-121.23
+8,163,652,163,14,9,6,San Bernardino (63); Riverside (45); Orange (43),33.992,-117.421
+9,65,260,65,10,0,6,Kern (21); Santa Barbara (20); San Luis Obispo (19),35.082,-119.907

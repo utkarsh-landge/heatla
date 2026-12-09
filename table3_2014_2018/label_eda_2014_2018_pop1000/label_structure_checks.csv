@@ -1,0 +1,8 @@
+check,value
+ZIPs analysed (same cleaning as the models),1406
+of which Los Angeles County,276
+ZIPs where the rate rises at every level (L1<=L2<=L3<=L4),1406
+ZIPs where the day count rises at every level,1406
+ZIPs whose level-4 day count equals all warm-season days (920),1406
+Distinct level-4 temperature thresholds across ZIPs,272
+ZIPs with a negative level-only contribution at any level,0

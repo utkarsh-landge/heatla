@@ -217,8 +217,9 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
     <p class="eyebrow">01 — Provenance</p>
     <h2>Real data, every column sourced.</h2>
     <p>The main analysis uses UCLA Heat Maps’ published 2014–2018 Level 4 estimates of excess heat-related
-    ER visits. The maps show rates per 10,000 residents. The within-LA model comparison and cooling-center
-    analysis use total estimated excess visits per ZIP code.</p>
+    ER visits. Level 4 is cumulative and covers all warm-season days (May through October) in those years.
+    The historical maps show rates per 10,000 residents or total estimated visits per ZIP code. The
+    within-LA model comparison and cooling-center analysis use total visits per ZIP code.</p>
     <div class="pills">
       <span class="pill">UCLA Heat Maps</span><span class="pill">CalEnviroScreen 4.0</span>
       <span class="pill">Census ACS 2014–2018</span><span class="pill">Census Gazetteer</span><span class="pill">LA County cooling centers</span>
@@ -228,9 +229,8 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 
 <section id="map-sec">
   <div class="head reveal"><p class="eyebrow">02 — Risk map</p><h2>UCLA label, predictions, 2030 scenario.</h2>
-    <p>Excess ER visits per 10,000, on a colorblind-safe scale. Switch between the UCLA label and each model’s
-    within-LA out-of-fold prediction, or overlay the existing cooling centers. The 2030 scenario layers use
-    the earlier 2008–2018 baseline.</p></div>
+    <p>Compare the UCLA label and each 15-feature model’s within-LA out-of-fold prediction by rate or total visits.
+    The exploratory 2030 layers show rates using the 2008–2018 baseline.</p></div>
   <div class="reveal">
     <div class="controls">
       <div class="seg" role="group" aria-label="Map layer">
@@ -238,6 +238,10 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
         <button data-metric="pred_poisson" aria-pressed="false">Poisson</button>
         <button data-metric="pred_rf" aria-pressed="false">Random Forest</button>
         <button data-metric="pred_gbm" aria-pressed="false">Gradient Boosting</button>
+      </div>
+      <div class="seg" role="group" aria-label="Map units">
+        <button data-map-unit="rate" aria-pressed="true">Rate per 10,000</button>
+        <button data-map-unit="count" aria-pressed="false">Visits per ZIP</button>
       </div>
       <span class="seglab">2030 scenario</span>
       <div class="seg" role="group" aria-label="2030 scenario layer">
@@ -254,12 +258,16 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 <section id="compare">
   <div class="head reveal"><p class="eyebrow">03 — Label vs prediction</p><h2>Where the models miss.</h2>
     <p>The UCLA label and a model’s prediction for the same ZIPs on one colour scale, or the difference
-    between them. Choose the prediction version and the model.</p></div>
+    between them. Choose visits per ZIP to compare errors on the same scale as Figure 5 in the report.</p></div>
   <div class="reveal">
     <div class="controls">
       <div class="seg" role="group" aria-label="View">
         <button data-cview="side" aria-pressed="true">Side by side</button>
         <button data-cview="error" aria-pressed="false">Error map</button>
+      </div>
+      <div class="seg" role="group" aria-label="Comparison map units">
+        <button data-cunit="rate" aria-pressed="true">Rate per 10,000</button>
+        <button data-cunit="count" aria-pressed="false">Visits per ZIP</button>
       </div>
       <span class="seglab">prediction version</span>
       <div class="seg" role="group" aria-label="Prediction version">
@@ -310,10 +318,10 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 </section>
 
 <section id="outlook">
-  <div class="head reveal"><p class="eyebrow">06 — 2030 scenario</p><h2>A 2030 scaling scenario.</h2>
-    <p>Each ZIP’s UCLA label multiplied by its Cal-Adapt heat factor — the ratio of projected
-    extreme-heat days (2026–2035) to the 2008–2018 baseline, from a 32-model climate ensemble. This is a
-    what-if calculation using the earlier UCLA labels. The models above use 2014–2018 labels.</p></div>
+  <div class="head reveal"><p class="eyebrow">06 — Exploratory analyses</p><h2>A 2030 scaling scenario.</h2>
+    <p>The 2030 scenario and the ZIP-to-tract exercise below are exploratory analyses outside the final report.
+    The 2030 scenario multiplies each ZIP’s 2008–2018 UCLA rate by its Cal-Adapt heat factor, the ratio of
+    extreme-heat days in 2026–2035 to the 2008–2018 baseline from a 32-model climate ensemble.</p></div>
   <div class="reveal">
     <div class="cov" id="outlookStats"></div>
     <div class="card" style="overflow-x:auto">
@@ -373,9 +381,9 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 </section>
 
 <section class="closing">
-  <h2 class="reveal">Heat is not felt equally.</h2>
-  <p class="reveal">The same storm of extreme heat lands hardest on the ZIP codes with the least cooling, the
-  oldest residents, and the fewest cars. This is a first attempt to say where — and to act on it.</p>
+  <h2 class="reveal">Prior asthma ER visit rate was the most important feature.</h2>
+  <p class="reveal">Within LA, it ranked first in permutation importance across
+  all three models. The models may partly reflect how often residents use the ER as well as their sensitivity to heat.</p>
 </section>
 
 </main>
@@ -541,21 +549,41 @@ function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=perf
    if(p<1)requestAnimationFrame(s);else el.textContent=to.toFixed(dec);})(t0);}
 
 /* map */
-let MAP,TILE,ZIPLAYER,CENTERLAYER,SELLAYER,GEO,METRICS,SOL,CENTERS,RAMP,METRIC="observed_rate",METHOD="exact";
+let MAP,TILE,ZIPLAYER,CENTERLAYER,SELLAYER,GEO,METRICS,SOL,CENTERS,METRIC="observed_rate",MAP_UNIT="rate",METHOD="exact";
 const CMPMAPS=[];/* {m,t}: the label-vs-prediction maps share the theme-aware basemap */
 let CA,PROJ,DOWN,SCEN="rcp45";
+const MAP_UNITS = {
+  rate: {label:"excess ER visits per 10,000 residents", breaks:[2.5,5,7.5,10,15], errorBreaks:[1,3,5]},
+  count: {label:"excess ER visits per ZIP", breaks:[5,15,30,50,70], errorBreaks:[1,10,20]},
+};
+const projectedLayer = metric => metric.startsWith("proj_");
+function visitValue(properties, metric, unit) {
+  const rate = properties[metric];
+  if (rate == null || unit === "rate" || projectedLayer(metric)) return rate;
+  if (metric === "observed_rate") return properties.observed_number;
+  return rate * properties.population / 10000;
+}
+function classColor(value, breaks) {
+  return value == null ? "#9b9b9b" : CIVIDIS[breaks.filter(boundary => value >= boundary).length];
+}
+function classLabels(breaks) {
+  return [`<${breaks[0]}`, ...breaks.slice(1).map((boundary, i) => `${breaks[i]}–<${boundary}`), `≥${breaks.at(-1)}`];
+}
+const mapBreaks = () => projectedLayer(METRIC) ? [5,10,15,20,25] : MAP_UNITS[MAP_UNIT].breaks;
 const tileURL=()=>`https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/${eff()==="dark"?"World_Dark_Gray_Base":"World_Light_Gray_Base"}/MapServer/tile/{z}/{y}/{x}`;
 function swapTiles(){CMPMAPS.forEach(o=>{if(o.t)o.t.remove();o.t=L.tileLayer(tileURL(),{maxZoom:16,attribution:"Tiles © Esri"}).addTo(o.m);o.t.bringToBack();});
   if(!MAP)return;if(TILE)TILE.remove();TILE=L.tileLayer(tileURL(),{maxZoom:16,attribution:"Tiles © Esri"}).addTo(MAP);TILE.bringToBack();if(ZIPLAYER)ZIPLAYER.setStyle(styleF);}
-function ramp(m){const v=GEO.features.map(f=>f.properties[m]).filter(x=>x!=null),lo=Math.min(...v),hi=Math.max(...v),st=CIVIDIS.map((_,i)=>lo+(hi-lo)*i/5);
-  return{lo,hi,color:x=>{if(x==null)return"#9b9b9b";let i=0;while(i<5&&x>st[i+1])i++;return CIVIDIS[i];}};}
-const styleF=f=>({fillColor:RAMP.color(f.properties[METRIC]),weight:.5,color:"rgba(140,120,95,.55)",fillOpacity:.85});
-function legend(){$("#legend").innerHTML="<span>low</span>"+CIVIDIS.map(c=>`<i style="background:${c}"></i>`).join("")+`<span>high · excess ER visits per 10,000 · ${RAMP.lo.toFixed(1)}–${RAMP.hi.toFixed(1)} · scale refits to the selected layer</span>`;}
-function drawZips(){RAMP=ramp(METRIC);if(ZIPLAYER)ZIPLAYER.remove();
+const styleF=f=>({fillColor:classColor(visitValue(f.properties,METRIC,MAP_UNIT),mapBreaks()),weight:.5,color:"rgba(140,120,95,.55)",fillOpacity:.85});
+function legend() {
+  const period = projectedLayer(METRIC) ? "2030 scenario · 2008–2018 baseline" : "2014–2018 Level 4";
+  $("#legend").innerHTML = cticks(CIVIDIS, classLabels(mapBreaks())) + `<span>${MAP_UNITS[MAP_UNIT].label} · ${period}</span>`;
+}
+function drawZips(){if(ZIPLAYER)ZIPLAYER.remove();
   ZIPLAYER=L.geoJSON(GEO,{style:styleF,onEachFeature:(f,l)=>{const p=f.properties;
     const proj=p.proj_rcp45==null?'':`<br>2030 scenario (2008–2018 baseline): RCP 4.5 <b>${p.proj_rcp45}</b> (×${p.factor_rcp45}) · RCP 8.5 <b>${p.proj_rcp85}</b> (×${p.factor_rcp85})`;
     const poverty = p.ces_poverty_pct == null ? "N/A" : `${p.ces_poverty_pct.toFixed(1)}%`;
-    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${p.observed_rate}</b> /10k (${p.observed_number} visits)<br>LA out-of-fold: Poisson ${p.pred_poisson.toFixed(2)} · RF ${p.pred_rf.toFixed(2)} · GBM ${p.pred_gbm.toFixed(2)}${proj}<br>Pop ${p.population.toLocaleString()} · CES percentile ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'N/A':p.ces4_percentile}<br>Below twice the federal poverty level (CalEnviroScreen 4.0): <b>${poverty}</b>`);
+    const value = metric => visitValue(p, metric, MAP_UNIT).toFixed(2);
+    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${value("observed_rate")}</b> · ${MAP_UNITS[MAP_UNIT].label}<br>LA out-of-fold: Poisson ${value("pred_poisson")} · RF ${value("pred_rf")} · GBM ${value("pred_gbm")}${proj}<br>Pop ${p.population.toLocaleString()} · CES percentile ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'N/A':p.ces4_percentile}<br>Below twice the federal poverty level (CalEnviroScreen 4.0): <b>${poverty}</b>`);
   }}).addTo(MAP);legend();}
 function initMap(){MAP=L.map("map",{scrollWheelZoom:false}).setView([34.05,-118.3],9);
   MAP.attributionControl.addAttribution("ZIP geometry &amp; target: UCLA Heat Maps");
@@ -565,50 +593,57 @@ function toggleCenters(on){if(CENTERLAYER){CENTERLAYER.remove();CENTERLAYER=null
 
 /* label vs prediction: side-by-side maps and error map.
    Fixed class breaks, so both maps and every model / version use the same colours. */
-const SEQ_EDGES=[5,7.5,10,12.5,15],SEQ_LAB=["under 5","5–7.5","7.5–10","10–12.5","12.5–15","15 or more"];
-const seqColor=x=>{if(x==null)return"#9b9b9b";let i=0;while(i<5&&x>=SEQ_EDGES[i])i++;return CIVIDIS[i];};
-const DIVERGE=["#184f95","#3987e5","#9ec5f4","#e9e7e1","#f4b0af","#e34948","#9c1f1e"],ERR_EDGES=[-5,-3,-1,1,3,5];
-const ERR_LAB=["−5 or less","−5 to −3","−3 to −1","within ±1","+1 to +3","+3 to +5","+5 or more"];
-const errColor=e=>{if(e==null)return"#9b9b9b";let i=0;while(i<6&&e>=ERR_EDGES[i])i++;return DIVERGE[i];};
-let SRC,CSRC="oof",CMODEL="poisson",CVIEW="side",CL,CR,CE,CLYR={},CSYNC=false;
+const DIVERGE=["#184f95","#3987e5","#9ec5f4","#e9e7e1","#f4b0af","#e34948","#9c1f1e"];
+function errColor(error, breaks) {
+  if (error == null) return "#9b9b9b";
+  const severity = breaks.filter(boundary => Math.abs(error) >= boundary).length;
+  return DIVERGE[3 + Math.sign(error) * severity];
+}
+function errorLabels([small, medium, large]) {
+  return [`≤−${large}`, `−${large} to −${medium}`, `−${medium} to −${small}`, `|error| < ${small}`, `+${small} to +${medium}`, `+${medium} to +${large}`, `≥+${large}`];
+}
+let SRC,CSRC="oof",CMODEL="poisson",CVIEW="side",CUNIT="rate",CL,CR,CE,CLYR={},CSYNC=false;
 const cprop=()=>SRC.sources[CSRC].properties[CMODEL];
-const cerr=p=>p[cprop()]==null?null:+(p[cprop()]-p.observed_rate).toFixed(2);
+const cvalue=(p,metric)=>visitValue(p,metric,CUNIT);
+const cerr=p=>cvalue(p,cprop())==null?null:cvalue(p,cprop())-cvalue(p,"observed_rate");
 const cname=()=>`${SRC.models[CMODEL]} · ${SRC.sources[CSRC].name}`;
 const cbase={weight:.5,color:"rgba(140,120,95,.55)",fillOpacity:.88};
-function cpop(p){const v=p[cprop()],e=cerr(p),w=Math.abs(e)<1?"within ±1":e>0?"overprediction":"underprediction";
-  return `<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>UCLA label <b>${p.observed_rate}</b><br>${cname()} <b>${v.toFixed(2)}</b><br>Error (prediction − label) <b>${e>0?'+':''}${e.toFixed(2)}</b> · ${w}<br><span style="opacity:.7">excess ER visits per 10,000, 2014–2018 Level 4</span>`;}
+function cpop(p){const v=cvalue(p,cprop()),e=cerr(p),w=Math.abs(e)<1?"less than 1 apart":e>0?"overprediction":"underprediction";
+  const estimate = v==null ? "N/A" : v.toFixed(2);
+  const error = e==null ? "N/A" : `${e>0?'+':''}${e.toFixed(2)} · ${w}`;
+  return `<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>UCLA label <b>${cvalue(p,"observed_rate").toFixed(2)}</b><br>${cname()} <b>${estimate}</b><br>Error (prediction − label) <b>${error}</b><br><span style="opacity:.7">${MAP_UNITS[CUNIT].label} · 2014–2018 Level 4</span>`;}
 function cmkMap(id){const m=L.map(id,{scrollWheelZoom:false,zoomSnap:.25}).setView([34.05,-118.3],9);
   m.attributionControl.addAttribution("ZIP geometry &amp; label: UCLA Heat Maps");CMPMAPS.push({m,t:null});return m;}
 function clayer(map,key,styleF){if(CLYR[key])CLYR[key].remove();
   CLYR[key]=L.geoJSON(GEO,{style:styleF,onEachFeature:(f,l)=>l.bindPopup(()=>cpop(f.properties))}).addTo(map);return CLYR[key];}
 function csync(a,b){a.on("move",()=>{if(CSYNC)return;CSYNC=true;b.setView(a.getCenter(),a.getZoom(),{animate:false});CSYNC=false;});}
-function cticks(cols,labs){return cols.map((c,i)=>`<span class="tick"><i style="background:${c}"></i>${labs[i]}</span>`).join("");}
-function drawCmp(){const s=SRC.sources[CSRC];
+function cticks(cols,labs){return cols.map((c,i)=>`<span class="tick"><i style="background:${c}"></i>${labs[i].replaceAll("<", "&lt;")}</span>`).join("");}
+function drawCmp(){const s=SRC.sources[CSRC], unit=MAP_UNITS[CUNIT];
   $("#cmpVersion").innerHTML=`<b>Showing: ${SRC.models[CMODEL]} · ${s.long_name}.</b> ${s.description} ${SRC.status}`;
   $("#cmpSide").hidden=CVIEW!=="side";$("#cmpErr").hidden=CVIEW!=="error";
   if(CVIEW==="side"){
     if(!CL){CL=cmkMap("cmpL");CR=cmkMap("cmpR");swapTiles();csync(CL,CR);csync(CR,CL);}
     const first=!CLYR.L;
-    clayer(CL,"L",f=>({...cbase,fillColor:seqColor(f.properties.observed_rate)}));
-    clayer(CR,"R",f=>({...cbase,fillColor:seqColor(f.properties[cprop()])}));
+    clayer(CL,"L",f=>({...cbase,fillColor:classColor(cvalue(f.properties,"observed_rate"),unit.breaks)}));
+    clayer(CR,"R",f=>({...cbase,fillColor:classColor(cvalue(f.properties,cprop()),unit.breaks)}));
     CL.invalidateSize();CR.invalidateSize();if(first)CL.fitBounds(CLYR.L.getBounds(),{padding:[10,10]});
-    $("#capL").innerHTML=`<b>UCLA label</b> — estimated excess ER visits per 10,000 · 2014–2018 Level 4`;
+    $("#capL").innerHTML=`<b>UCLA label</b> — estimated ${unit.label} · 2014–2018 Level 4`;
     $("#capR").innerHTML=`<b>Prediction</b> — ${cname()}, same unit and same colour scale`;
-    $("#cmpLegend").innerHTML=cticks(CIVIDIS,SEQ_LAB)+`<span style="margin-left:8px">excess ER visits per 10,000 · same scale on both maps · maps move together</span>`;
+    $("#cmpLegend").innerHTML=cticks(CIVIDIS,classLabels(unit.breaks))+`<span style="margin-left:8px">${unit.label} · same scale on both maps · maps move together</span>`;
   }else{
     if(!CE){CE=cmkMap("cmpE");swapTiles();}
     const first=!CLYR.E;
-    clayer(CE,"E",f=>({...cbase,fillColor:errColor(cerr(f.properties))}));
+    clayer(CE,"E",f=>({...cbase,fillColor:errColor(cerr(f.properties),unit.errorBreaks)}));
     CE.invalidateSize();if(first)CE.fitBounds(CLYR.E.getBounds(),{padding:[10,10]});
     $("#capE").innerHTML=`<b>Error = prediction − UCLA label</b> — ${cname()}`;
-    $("#cmpLegend").innerHTML=`<span>underprediction</span>`+cticks(DIVERGE,ERR_LAB)+`<span>overprediction · excess ER visits per 10,000 · scale centred at zero</span>`;
+    $("#cmpLegend").innerHTML=`<span>underprediction</span>`+cticks(DIVERGE,errorLabels(unit.errorBreaks))+`<span>overprediction · ${unit.label}</span>`;
   }
   const es=GEO.features.map(f=>cerr(f.properties)).filter(e=>e!=null),n=es.length,mean=es.reduce((a,b)=>a+b,0)/n;
   const mae=es.reduce((a,b)=>a+Math.abs(b),0)/n,over=es.filter(e=>e>=1).length,under=es.filter(e=>e<=-1).length;
-  $("#cmpStats").innerHTML=`<b>${cname()}, ${n} LA ZIPs, heat level ${SRC.heat_level}.</b> Mean error ${mean>0?'+':''}${mean.toFixed(2)}; mean absolute error ${mae.toFixed(2)}. `+
-    `Overpredicted by 1 or more: ${over} ZIPs (${Math.round(100*over/n)}%). Underpredicted by 1 or more: ${under} ZIPs (${Math.round(100*under/n)}%). Within ±1: ${n-over-under} ZIPs. Positive error means the model predicts more excess ER visits than the UCLA label.`;}
+  $("#cmpStats").innerHTML=`<b>${cname()}, ${n} LA ZIPs, heat level ${SRC.heat_level}.</b> Mean error ${mean>0?'+':''}${mean.toFixed(2)}. Mean absolute error ${mae.toFixed(2)} ${unit.label}. `+
+    `Overpredicted by 1 or more: ${over} ZIPs (${Math.round(100*over/n)}%). Underpredicted by 1 or more: ${under} ZIPs (${Math.round(100*under/n)}%). Less than 1 apart: ${n-over-under} ZIPs.`;}
 function initCmp(){const bind=(attr,set)=>$$(`[data-${attr}]`).forEach(b=>b.onclick=()=>{$$(`[data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");set(b.dataset[attr]);drawCmp();});
-  bind("cview",v=>CVIEW=v);bind("csrc",v=>CSRC=v);bind("cmodel",v=>CMODEL=v);drawCmp();}
+  bind("cview",v=>CVIEW=v);bind("csrc",v=>CSRC=v);bind("cmodel",v=>CMODEL=v);bind("cunit",v=>CUNIT=v);drawCmp();}
 
 const modelNames = {poisson:"Poisson", random_forest:"Random Forest", gradient_boosting:"Gradient Boosting", population_only:"Population-only baseline"};
 function fillModels() {
@@ -663,10 +698,24 @@ Promise.all([reportGeography, reportCenters, reportData, readSiteData("projectio
     <li>Model inputs come from several data sources with different reporting years. Missing model inputs are filled using the training-fold median.</li>
     <li>Two inputs measure prior asthma and heart-attack ER use. Transfer ranking is weaker when they are excluded.</li>
     <li>Cooling-center coverage uses straight-line distance from ZIP centroids. Actual travel access and health benefits require separate evaluation.</li>
-    <li>The 2030 scenario and the ZIP-to-tract exercise use the earlier 2008–2018 estimates.</li>`;
+    <li>The 2030 scenario and ZIP-to-tract exercise are exploratory analyses outside the final report. Both use 2008–2018 estimates.</li>`;
   initMap();initCmp();fillModels();fillCA();fillOutlook();fillDownscale();fillSitingBenchmarks();
   $$("[data-scen]").forEach(b=>b.onclick=()=>{$$("[data-scen]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");SCEN=b.dataset.scen;fillOutlook();});
-  $$("[data-metric]").forEach(b=>b.onclick=()=>{$$("[data-metric]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");METRIC=b.dataset.metric;drawZips();});
+  const updateMap = () => {
+    $$("[data-metric]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.metric===METRIC));
+    $$("[data-map-unit]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mapUnit===MAP_UNIT));
+    drawZips();
+  };
+  $$("[data-metric]").forEach(b=>b.onclick=()=>{
+    METRIC=b.dataset.metric;
+    if(projectedLayer(METRIC)) MAP_UNIT="rate";
+    updateMap();
+  });
+  $$("[data-map-unit]").forEach(b=>b.onclick=()=>{
+    MAP_UNIT=b.dataset.mapUnit;
+    if(MAP_UNIT==="count" && projectedLayer(METRIC)) METRIC="observed_rate";
+    updateMap();
+  });
   $("#showCenters").onchange=e=>toggleCenters(e.target.checked);
   $$("[data-method]").forEach(b=>b.onclick=()=>{$$("[data-method]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");METHOD=b.dataset.method;updateSel();});
   $("#k").oninput=updateSel;$("#r").oninput=updateSel;updateSel();})

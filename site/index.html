@@ -305,7 +305,7 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
     Rate Spearman ρ measures how well the models rank visits per 10,000 residents.</p></div>
   <div class="card reveal" style="overflow-x:auto">
     <table id="caTable"><thead><tr><th>Model</th><th>Count R²</th><th>Top-29 hits</th><th>Rate Spearman ρ</th></tr></thead><tbody></tbody></table>
-    <p class="note" style="margin-top:14px">Among the 273 LA ZIPs with both scores available, Poisson’s rate-ranking ρ was 0.762, compared with 0.674 for the CalEnviroScreen index. After dropping the two prior ER-use features, Poisson’s ρ was 0.653.</p>
+    <p class="note" style="margin-top:14px">In the report’s Table 5 comparison, Poisson was trained on all four heat levels and evaluated on Level 4. Among the 273 LA ZIPs with a CalEnviroScreen percentile, Poisson ranked visit rates with ρ = 0.759, compared with 0.674 for the index. After removing the asthma and heart-attack ER visit rates, Poisson’s ρ was 0.657.</p>
   </div>
 </section>
 
@@ -335,11 +335,12 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
   <div class="head reveal"><p class="eyebrow">07 — Cooling centers</p><h2>Where to open them.</h2>
     <p>The plans maximize the predicted number of excess ER visits within range of an open center, using
     the Part 1 Poisson transfer model. We score coverage against UCLA’s 2014–2018 Level 4 estimates.
-    Exact solves an integer program. Greedy adds the site with the largest gain at each step.</p></div>
+    The exact method solves an integer program. The greedy method adds the site with the largest gain at each step.</p></div>
   <div class="card reveal">
+    <p class="src" id="sitingOptions" style="margin-bottom:12px">The controls display precomputed plans for 5, 10, 20, or 40 centers at a radius of 1, 2, 3, or 5 miles.</p>
     <div class="slider-row">
-      <div class="slider"><label>Budget <b id="kval">10</b> centers</label><input type="range" id="k" min="0" max="3" step="1" value="1"></div>
-      <div class="slider"><label>Radius <b id="rval">2</b> miles</label><input type="range" id="r" min="0" max="3" step="1" value="1"></div>
+      <div class="slider"><label for="k">Budget <b id="kval">10</b> centers</label><input type="range" id="k" min="0" max="3" step="1" value="1" aria-describedby="sitingOptions" aria-valuetext="10 centers"></div>
+      <div class="slider"><label for="r">Radius <b id="rval">2</b> miles</label><input type="range" id="r" min="0" max="3" step="1" value="1" aria-describedby="sitingOptions" aria-valuetext="2 miles"></div>
       <div class="seg" role="group" aria-label="Method" style="justify-self:start">
         <button data-method="exact" aria-pressed="true">Exact · ILP</button><button data-method="greedy" aria-pressed="false">Greedy</button>
       </div>
@@ -347,17 +348,21 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
     <div class="cov">
       <div class="stat"><div class="n" id="c-pred">—</div><div class="l">predicted excess ER covered</div><div class="bar-meter"><i id="m-pred"></i></div></div>
       <div class="stat"><div class="n" id="c-obs">—</div><div class="l">UCLA-label excess ER covered</div><div class="bar-meter"><i id="m-obs"></i></div></div>
-      <div class="stat"><div class="n" id="c-worst">—</div><div class="l">worst income-quartile coverage</div><div class="bar-meter"><i id="m-worst"></i></div></div>
+      <div class="stat"><div class="n" id="c-worst">—</div><div class="l">lowest predicted burden coverage across income quartiles</div><div class="bar-meter"><i id="m-worst"></i></div></div>
     </div>
     <p class="src" id="selectedSummary"></p>
-    <h3 style="margin:14px 0 6px">Coverage equity</h3>
+    <h3 style="margin:14px 0 6px">Predicted burden coverage by quartile</h3>
     <table id="equityTable"><thead><tr><th>Quartile (low → high)</th><th>By income</th><th>By CalEnviroScreen</th></tr></thead><tbody></tbody></table>
-    <p class="src" style="margin-top:10px">Each cell is the share of predicted burden covered in that quartile. Selected centers are highlighted on the map above.</p>
+    <p class="src" style="margin-top:10px">Each cell is the share of predicted burden covered within that quartile. Income quartiles use ACS 2022 five-year median household income. Selected centers are highlighted on the map above.</p>
   </div>
   <div class="card reveal" style="margin-top:14px;overflow-x:auto">
     <h3 style="margin-bottom:6px">Two-mile comparison</h3>
     <p class="src">Each plan uses the same 153 candidate sites. The table reports the share of UCLA-estimated burden covered. The random column averages 100 draws.</p>
-    <table id="sitingBenchmarks"><thead><tr><th>Centers</th><th>Model predictions</th><th>Population</th><th>Random</th><th>UCLA label</th></tr></thead><tbody></tbody></table>
+    <table id="sitingBenchmarks"><thead><tr><th>Centers</th><th>Model predictions</th><th>Population</th><th>Disadvantaged population</th><th>Random</th><th>UCLA labels</th></tr></thead><tbody></tbody></table>
+    <h3 style="margin:18px 0 6px">Burden and population coverage with 20 centers</h3>
+    <p class="src">The 2-mile comparison from the report’s Table 8 includes a benchmark with all 153 sites open. A ZIP is classified as disadvantaged if its CalEnviroScreen 4.0 percentile is at least 75. The disadvantaged population column reports the share of residents of those ZIPs covered.</p>
+    <table id="sitingEquityBenchmarks"><thead><tr><th>Centers chosen by</th><th>UCLA burden covered</th><th>LA population covered</th><th>Disadvantaged population covered</th><th>ZIPs covered</th></tr></thead><tbody></tbody></table>
+    <p class="note" style="margin-top:14px"><b>ACS sensitivity check.</b> Adding four ACS features lowered the within-LA random forest’s prediction MAE from 3.137 to 3.020 visits per ZIP. With the same 153 candidate sites, a 10-center budget, and a 2-mile radius, both random forests yielded a common optimal plan. It covered the same 45 ZIPs and 23.0% of the 2014–2018 UCLA-estimated burden as the Poisson transfer plan.</p>
   </div>
 </section>
 
@@ -549,7 +554,8 @@ function legend(){$("#legend").innerHTML="<span>low</span>"+CIVIDIS.map(c=>`<i s
 function drawZips(){RAMP=ramp(METRIC);if(ZIPLAYER)ZIPLAYER.remove();
   ZIPLAYER=L.geoJSON(GEO,{style:styleF,onEachFeature:(f,l)=>{const p=f.properties;
     const proj=p.proj_rcp45==null?'':`<br>2030 scenario (2008–2018 baseline): RCP 4.5 <b>${p.proj_rcp45}</b> (×${p.factor_rcp45}) · RCP 8.5 <b>${p.proj_rcp85}</b> (×${p.factor_rcp85})`;
-    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${p.observed_rate}</b> /10k (${p.observed_number} visits)<br>LA out-of-fold: Poisson ${p.pred_poisson.toFixed(2)} · RF ${p.pred_rf.toFixed(2)} · GBM ${p.pred_gbm.toFixed(2)}${proj}<br>Pop ${p.population.toLocaleString()} · poverty ${p.pct_poverty==null?'n/a':p.pct_poverty+'%'} · CES ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'n/a':p.ces4_percentile}`);
+    const poverty = p.ces_poverty_pct == null ? "N/A" : `${p.ces_poverty_pct.toFixed(1)}%`;
+    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${p.observed_rate}</b> /10k (${p.observed_number} visits)<br>LA out-of-fold: Poisson ${p.pred_poisson.toFixed(2)} · RF ${p.pred_rf.toFixed(2)} · GBM ${p.pred_gbm.toFixed(2)}${proj}<br>Pop ${p.population.toLocaleString()} · CES percentile ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'N/A':p.ces4_percentile}<br>Below twice the federal poverty level (CalEnviroScreen 4.0): <b>${poverty}</b>`);
   }}).addTo(MAP);legend();}
 function initMap(){MAP=L.map("map",{scrollWheelZoom:false}).setView([34.05,-118.3],9);
   MAP.attributionControl.addAttribution("ZIP geometry &amp; target: UCLA Heat Maps");
@@ -611,8 +617,12 @@ function fillModels() {
 
 const KS=[5,10,20,40],RS=[1,2,3,5];
 const run=()=>SOL.runs.find(x=>x.k===KS[+$("#k").value]&&x.radius_mi===RS[+$("#r").value]);
-function updateSel(){$("#kval").textContent=KS[+$("#k").value];$("#rval").textContent=RS[+$("#r").value];
-  const m=run()[METHOD],set=(id,mid,v)=>{$(id).textContent=v==null?"—":`${(100*v).toFixed(1)}%`;$(mid).style.width=((v||0)*100)+"%";};
+function updateSel(){const scenario = run();
+  $("#kval").textContent = scenario.k;
+  $("#rval").textContent = scenario.radius_mi;
+  $("#k").setAttribute("aria-valuetext", `${scenario.k} centers`);
+  $("#r").setAttribute("aria-valuetext", `${scenario.radius_mi} ${scenario.radius_mi === 1 ? "mile" : "miles"}`);
+  const m=scenario[METHOD],set=(id,mid,v)=>{$(id).textContent=v==null?"—":`${(100*v).toFixed(1)}%`;$(mid).style.width=((v||0)*100)+"%";};
   set("#c-pred","#m-pred",m.pred_coverage);set("#c-obs","#m-obs",m.obs_coverage);
   set("#c-worst","#m-worst",m.equity_income_quartile.worst_quartile_coverage);
   const eqI=m.equity_income_quartile,eqC=m.equity_ces_quartile;
@@ -626,8 +636,13 @@ function fillCA() {
 }
 
 function fillSitingBenchmarks() {
-  const methods = ["model_poisson", "population", "random_mean_100", "label"];
-  $("#sitingBenchmarks tbody").innerHTML = SOL.benchmarks.map(row => `<tr><td>${row.k}</td>${methods.map(method => `<td>${row[method].toFixed(1)}%</td>`).join("")}</tr>`).join("");
+  const methods = ["model_poisson", "population", "disadvantaged", "random_mean_100", "label"];
+  const percent = value => `${value.toFixed(1)}%`;
+  $("#sitingBenchmarks tbody").innerHTML = SOL.benchmarks.map(row => `<tr><td>${row.k}</td>${methods.map(method => `<td>${percent(row[method])}</td>`).join("")}</tr>`).join("");
+
+  const labels = {model_poisson:"Model predictions", label:"UCLA labels", population:"Population", disadvantaged:"Disadvantaged population", random_mean_100:"Random (mean of 100)", all_sites:"All 153 centers"};
+  $("#sitingEquityBenchmarks tbody").innerHTML = SOL.equity_benchmarks.map(row => `
+    <tr><td>${labels[row.method]}</td><td>${percent(row.burden_covered_pct)}</td><td>${percent(row.population_covered_pct)}</td><td>${percent(row.disadvantaged_covered_pct)}</td><td>${Math.round(row.zips_covered)}</td></tr>`).join("");
 }
 
 function fillOutlook(){if(!PROJ)return;const s=PROJ.scenarios[SCEN];

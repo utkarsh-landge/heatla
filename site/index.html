@@ -190,10 +190,10 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 </div>
 
 <header class="hero">
-  <p class="eyebrow reveal">Los Angeles County · 2008–2018</p>
+  <p class="eyebrow reveal">Los Angeles County · 2014–2018</p>
   <h1 class="reveal">Where extreme heat sends people to the ER.</h1>
   <p class="sub reveal">A prototype that predicts the ZIP codes with the most <em>extra</em> emergency-room
-    visits during extreme heat — then decides where cooling centers help most. Built entirely from real, sourced data.</p>
+    visits during extreme heat, then compares which cooling-center locations cover the most estimated burden.</p>
   <div class="cta reveal">
     <button class="cta-fill" onclick="document.getElementById('map-sec').scrollIntoView()">Explore the map</button>
     <a class="cta-text" href="#siting">Site cooling centers</a>
@@ -204,9 +204,9 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
   </div>
   <div class="stats">
     <div class="stat reveal"><div class="n" data-count="287">0</div><div class="l">LA County ZIPs modeled</div></div>
-    <div class="stat reveal"><div class="n" data-count="15">0</div><div class="l">model inputs per LA ZIP</div></div>
+    <div class="stat reveal"><div class="n" data-count="15">0</div><div class="l">inputs in the augmented LA models</div></div>
     <div class="stat reveal"><div class="n" data-count="153">0</div><div class="l">real cooling centers</div></div>
-    <div class="stat reveal"><div class="n" data-count="0.78" data-dec="2">0</div><div class="l">best Spearman ρ (LA, level 4)</div></div>
+    <div class="stat reveal"><div class="n" data-count="0.78" data-dec="2">0</div><div class="l">best transfer rate Spearman ρ in LA</div></div>
   </div>
 </header>
 
@@ -216,10 +216,9 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
   <div class="head reveal">
     <p class="eyebrow">01 — Provenance</p>
     <h2>Real data, every column sourced.</h2>
-    <p>The target is UCLA Heat Maps’ estimate of excess heat-related ER visits per 10,000 residents, from its
-    CalHeatScore level 4 layer: a total over May–October 2008–2018 that covers every heat day up to and
-    including level 4. It is a model-based estimate published by UCLA, pulled from public ArcGIS layers.
-    Nothing on this page is synthetic.</p>
+    <p>The main analysis uses UCLA Heat Maps’ published 2014–2018 Level 4 estimates of excess heat-related
+    ER visits. The maps show rates per 10,000 residents. The within-LA model comparison and cooling-center
+    analysis use total estimated excess visits per ZIP code.</p>
     <div class="pills">
       <span class="pill">UCLA Heat Maps</span><span class="pill">CalEnviroScreen 4.0</span>
       <span class="pill">Census ACS 2014–2018</span><span class="pill">Census Gazetteer</span><span class="pill">LA County cooling centers</span>
@@ -230,8 +229,8 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 <section id="map-sec">
   <div class="head reveal"><p class="eyebrow">02 — Risk map</p><h2>UCLA label, predictions, 2030 scenario.</h2>
     <p>Excess ER visits per 10,000, on a colorblind-safe scale. Switch between the UCLA label and each model’s
-    LA out-of-fold prediction, or view the 2030 scaling scenario; overlay the real cooling centers. The 2030
-    layers are a scenario, not a model evaluation.</p></div>
+    within-LA out-of-fold prediction, or overlay the existing cooling centers. The 2030 scenario layers use
+    the earlier 2008–2018 baseline.</p></div>
   <div class="reveal">
     <div class="controls">
       <div class="seg" role="group" aria-label="Map layer">
@@ -265,7 +264,7 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
       <span class="seglab">prediction version</span>
       <div class="seg" role="group" aria-label="Prediction version">
         <button data-csrc="oof" aria-pressed="true">LA out-of-fold</button>
-        <button data-csrc="holdout" aria-pressed="false">LA holdout</button>
+        <button data-csrc="holdout" aria-pressed="false">CA-to-LA transfer</button>
       </div>
       <span class="seglab">model</span>
       <div class="seg" role="group" aria-label="Model">
@@ -289,22 +288,24 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 
 <section id="models">
   <div class="head reveal"><p class="eyebrow">04 — Models</p><h2>How well can we predict it?</h2>
-    <p>LA County only, heat level 4. Leave-one-geographic-group-out cross-validation over 5 spatial groups
-    inside LA; 15 inputs (corrected CalEnviroScreen, density and four ACS 2014–2018 features). Top-10% = share
-    of the truly highest-burden 10% of ZIPs a model also ranks in its top 10%.</p></div>
+    <p>Setup 4 uses five spatial folds within LA County. All models are trained with ZIP population weights.
+    We compare 11 base features with 15 features after adding four ACS indicators. R² and mean absolute
+    error (MAE) are scored on estimated visit counts. Top-29 hits count how many of the 29 ZIPs with the
+    highest UCLA-estimated burden each model recovered.</p></div>
   <div class="card reveal" style="overflow-x:auto">
-    <table id="modelTable"><thead><tr><th>Model</th><th>R²</th><th>R² 95% CI</th><th>Spearman ρ</th><th>Top-10%</th><th>Top-20%</th></tr></thead><tbody></tbody></table>
-    <p class="src" id="baseline-line" style="margin-top:14px"></p>
+    <table id="modelTable"><thead><tr><th>Model</th><th>Features</th><th>Count R²</th><th>MAE (visits/ZIP)</th><th>Top-29 hits</th></tr></thead><tbody></tbody></table>
+    <p class="src" style="margin-top:14px">Adding the ACS indicators lowered MAE for all three models. Each model recovered the same number of highest-burden ZIPs with either feature set.</p>
   </div>
 </section>
 
 <section id="statewide">
   <div class="head reveal"><p class="eyebrow">05 — Out-of-region test</p><h2>Does it transfer to LA?</h2>
-    <p>We retrained on every California ZIP <em>except</em> LA County (5,552 rows), then tested on LA
-    (1,148). This is the honest test of whether the model learned heat-health risk or just memorized LA.</p></div>
+    <p>We trained the three Level 4 models on 1,388 ZIPs outside LA County with 11 base features and ZIP
+    population weights, then tested on 287 LA ZIPs. Count R² and top-29 hits evaluate total visits.
+    Rate Spearman ρ measures how well the models rank visits per 10,000 residents.</p></div>
   <div class="card reveal" style="overflow-x:auto">
-    <table id="caTable"><thead><tr><th>Setup</th><th>Model</th><th>R²</th><th>Spearman ρ</th><th>Top-10%</th></tr></thead><tbody></tbody></table>
-    <p class="note" id="ca-note" style="margin-top:14px"></p>
+    <table id="caTable"><thead><tr><th>Model</th><th>Count R²</th><th>Top-29 hits</th><th>Rate Spearman ρ</th></tr></thead><tbody></tbody></table>
+    <p class="note" style="margin-top:14px">Among the 273 LA ZIPs with both scores available, Poisson’s rate-ranking ρ was 0.762, compared with 0.674 for the CalEnviroScreen index. After dropping the two prior ER-use features, Poisson’s ρ was 0.653.</p>
   </div>
 </section>
 
@@ -312,12 +313,12 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
   <div class="head reveal"><p class="eyebrow">06 — 2030 scenario</p><h2>A 2030 scaling scenario.</h2>
     <p>Each ZIP’s UCLA label multiplied by its Cal-Adapt heat factor — the ratio of projected
     extreme-heat days (2026–2035) to the 2008–2018 baseline, from a 32-model climate ensemble. This is a
-    what-if calculation, not a prediction from the models above and not part of their evaluation.</p></div>
+    what-if calculation using the earlier UCLA labels. The models above use 2014–2018 labels.</p></div>
   <div class="reveal">
     <div class="cov" id="outlookStats"></div>
     <div class="card" style="overflow-x:auto">
       <h3 style="margin-bottom:10px">Highest ZIPs under the scenario · 2030</h3>
-      <table id="projTable"><thead><tr><th>ZIP</th><th>UCLA label /10k</th><th>Heat factor</th><th>Scenario 2030 /10k</th></tr></thead><tbody></tbody></table>
+      <table id="projTable"><thead><tr><th>ZIP</th><th>2008–2018 UCLA label /10k</th><th>Heat factor</th><th>Scenario 2030 /10k</th></tr></thead><tbody></tbody></table>
       <div class="controls" style="margin:14px 0 0"><div class="seg" role="group" aria-label="Scenario">
         <button data-scen="rcp45" aria-pressed="true">RCP 4.5</button><button data-scen="rcp85" aria-pressed="false">RCP 8.5</button>
       </div></div>
@@ -332,13 +333,13 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 
 <section id="siting">
   <div class="head reveal"><p class="eyebrow">07 — Cooling centers</p><h2>Where to open them.</h2>
-    <p>Pick a budget and radius. Benefit = out-of-fold predicted excess ER visits within range of an open
-    center. The weights are Part 2 out-of-fold Poisson predictions (augmented LA model). Exact solves an integer program; greedy adds the best next site.
-    Scored on the UCLA label, these plans cover on average 0.25 points less burden than plans chosen with the label itself, and 0.8 points more than plans weighted by population alone.</p></div>
+    <p>The plans maximize the predicted number of excess ER visits within range of an open center, using
+    the Part 1 Poisson transfer model. We score coverage against UCLA’s 2014–2018 Level 4 estimates.
+    Exact solves an integer program. Greedy adds the site with the largest gain at each step.</p></div>
   <div class="card reveal">
     <div class="slider-row">
       <div class="slider"><label>Budget <b id="kval">10</b> centers</label><input type="range" id="k" min="0" max="3" step="1" value="1"></div>
-      <div class="slider"><label>Radius <b id="rval">2</b> miles</label><input type="range" id="r" min="0" max="3" step="1" value="2"></div>
+      <div class="slider"><label>Radius <b id="rval">2</b> miles</label><input type="range" id="r" min="0" max="3" step="1" value="1"></div>
       <div class="seg" role="group" aria-label="Method" style="justify-self:start">
         <button data-method="exact" aria-pressed="true">Exact · ILP</button><button data-method="greedy" aria-pressed="false">Greedy</button>
       </div>
@@ -348,16 +349,22 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
       <div class="stat"><div class="n" id="c-obs">—</div><div class="l">UCLA-label excess ER covered</div><div class="bar-meter"><i id="m-obs"></i></div></div>
       <div class="stat"><div class="n" id="c-worst">—</div><div class="l">worst income-quartile coverage</div><div class="bar-meter"><i id="m-worst"></i></div></div>
     </div>
-    <h3 style="margin-bottom:6px">Coverage equity</h3>
+    <p class="src" id="selectedSummary"></p>
+    <h3 style="margin:14px 0 6px">Coverage equity</h3>
     <table id="equityTable"><thead><tr><th>Quartile (low → high)</th><th>By income</th><th>By CalEnviroScreen</th></tr></thead><tbody></tbody></table>
-    <p class="src" style="margin-top:10px">q1 = lowest-income / lowest-CES ZIPs. Thin q1 coverage at small budgets is an equity flag — reported, not hidden. Selected sites ring the map above.</p>
+    <p class="src" style="margin-top:10px">Each cell is the share of predicted burden covered in that quartile. Selected centers are highlighted on the map above.</p>
+  </div>
+  <div class="card reveal" style="margin-top:14px;overflow-x:auto">
+    <h3 style="margin-bottom:6px">Two-mile comparison</h3>
+    <p class="src">Each plan uses the same 153 candidate sites. The table reports the share of UCLA-estimated burden covered. The random column averages 100 draws.</p>
+    <table id="sitingBenchmarks"><thead><tr><th>Centers</th><th>Model predictions</th><th>Population</th><th>Random</th><th>UCLA label</th></tr></thead><tbody></tbody></table>
   </div>
 </section>
 
 <section id="limits">
   <div class="head reveal"><p class="eyebrow">08 — Honesty</p><h2>Limitations.</h2></div>
   <div class="card reveal"><ul class="clean" id="caveats"></ul>
-    <p class="note" style="margin-top:14px">A prototype research study, not an operational tool. See <code>REPORT.md</code> for the honest write-up.</p></div>
+    <p class="note" style="margin-top:14px">A prototype research study. The <a href="https://github.com/utkarsh-landge/heatla/pull/6">2014–2018 transfer and siting outputs</a> are available on GitHub.</p></div>
 </section>
 
 <section class="closing">
@@ -368,10 +375,27 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
 
 </main>
 <footer><div class="wrap">
-  <span><strong>HEATLA</strong> · USC — target 2008–2018 · CES 4.0 (−999 corrected) · ACS 2014–2018 · cooling centers 2022.</span>
+  <span><strong>HEATLA</strong> · USC — main target 2014–2018 · CES 4.0 (−999 corrected) · ACS 2014–2018 · cooling centers 2022.</span>
   <span>Built from real pipeline outputs. No synthetic data.</span>
 </div></footer>
 
+<script>
+const readSiteData = async path => {
+  const response = await fetch(`data/${path}`);
+  if (!response.ok) throw new Error(`${path} returned HTTP ${response.status}`);
+  return response.json();
+};
+const reportData = readSiteData("report_2014_2018.json");
+const reportCenters = readSiteData("centers.json");
+const reportGeography = Promise.all([readSiteData("zips.geojson"), reportData]).then(([geo, report]) => {
+  for (const {properties} of geo.features) {
+    const values = report.zip_values[properties.zip];
+    if (!values || values.length !== report.fields.length) throw new Error(`Missing report values for ZIP ${properties.zip}`);
+    report.fields.forEach((field, index) => { properties[field] = values[index]; });
+  }
+  return geo;
+});
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -423,7 +447,7 @@ const LANDMARKS=[ // name, lat, lon  (real coords) — spread across the county 
   ["Downtown LA",34.0537,-118.2428],["Santa Monica",34.0094,-118.4973],
   ["LAX",33.9416,-118.4085],["Long Beach",33.7701,-118.1937],
 ];
-Promise.all([fetch("data/zips.geojson").then(r=>r.json()),fetch("data/centers.json").then(r=>r.json())])
+Promise.all([reportGeography, reportCenters])
 .then(([gj,centers])=>{
   const rs=gj.features.map(f=>f.properties.observed_rate).filter(v=>v!=null);
   const lo=Math.min(...rs),hi=Math.max(...rs);
@@ -512,7 +536,7 @@ function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=perf
    if(p<1)requestAnimationFrame(s);else el.textContent=to.toFixed(dec);})(t0);}
 
 /* map */
-let MAP,TILE,ZIPLAYER,CENTERLAYER,SELLAYER,GEO,META,METRICS,SOL,CENTERS,RAMP,METRIC="observed_rate",METHOD="exact";
+let MAP,TILE,ZIPLAYER,CENTERLAYER,SELLAYER,GEO,METRICS,SOL,CENTERS,RAMP,METRIC="observed_rate",METHOD="exact";
 const CMPMAPS=[];/* {m,t}: the label-vs-prediction maps share the theme-aware basemap */
 let CA,PROJ,DOWN,SCEN="rcp45";
 const tileURL=()=>`https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/${eff()==="dark"?"World_Dark_Gray_Base":"World_Light_Gray_Base"}/MapServer/tile/{z}/{y}/{x}`;
@@ -524,8 +548,8 @@ const styleF=f=>({fillColor:RAMP.color(f.properties[METRIC]),weight:.5,color:"rg
 function legend(){$("#legend").innerHTML="<span>low</span>"+CIVIDIS.map(c=>`<i style="background:${c}"></i>`).join("")+`<span>high · excess ER visits per 10,000 · ${RAMP.lo.toFixed(1)}–${RAMP.hi.toFixed(1)} · scale refits to the selected layer</span>`;}
 function drawZips(){RAMP=ramp(METRIC);if(ZIPLAYER)ZIPLAYER.remove();
   ZIPLAYER=L.geoJSON(GEO,{style:styleF,onEachFeature:(f,l)=>{const p=f.properties;
-    const proj=p.proj_rcp45==null?'':`<br>2030 scenario: RCP 4.5 <b>${p.proj_rcp45}</b> (×${p.factor_rcp45}) · RCP 8.5 <b>${p.proj_rcp85}</b> (×${p.factor_rcp85})`;
-    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>UCLA label <b>${p.observed_rate}</b> /10k (${p.observed_number} visits)<br>LA out-of-fold: Poisson ${p.pred_poisson} · RF ${p.pred_rf} · GBM ${p.pred_gbm}${proj}<br>Pop ${p.population.toLocaleString()} · poverty ${p.pct_poverty==null?'n/a':p.pct_poverty+'%'} · CES ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'n/a':p.ces4_percentile}`);
+    const proj=p.proj_rcp45==null?'':`<br>2030 scenario (2008–2018 baseline): RCP 4.5 <b>${p.proj_rcp45}</b> (×${p.factor_rcp45}) · RCP 8.5 <b>${p.proj_rcp85}</b> (×${p.factor_rcp85})`;
+    l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${p.observed_rate}</b> /10k (${p.observed_number} visits)<br>LA out-of-fold: Poisson ${p.pred_poisson.toFixed(2)} · RF ${p.pred_rf.toFixed(2)} · GBM ${p.pred_gbm.toFixed(2)}${proj}<br>Pop ${p.population.toLocaleString()} · poverty ${p.pct_poverty==null?'n/a':p.pct_poverty+'%'} · CES ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'n/a':p.ces4_percentile}`);
   }}).addTo(MAP);legend();}
 function initMap(){MAP=L.map("map",{scrollWheelZoom:false}).setView([34.05,-118.3],9);
   MAP.attributionControl.addAttribution("ZIP geometry &amp; target: UCLA Heat Maps");
@@ -546,7 +570,7 @@ const cerr=p=>p[cprop()]==null?null:+(p[cprop()]-p.observed_rate).toFixed(2);
 const cname=()=>`${SRC.models[CMODEL]} · ${SRC.sources[CSRC].name}`;
 const cbase={weight:.5,color:"rgba(140,120,95,.55)",fillOpacity:.88};
 function cpop(p){const v=p[cprop()],e=cerr(p),w=Math.abs(e)<1?"within ±1":e>0?"overprediction":"underprediction";
-  return `<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>UCLA label <b>${p.observed_rate}</b><br>${cname()} <b>${v}</b><br>Error (prediction − label) <b>${e>0?'+':''}${e.toFixed(2)}</b> · ${w}<br><span style="opacity:.7">excess ER visits per 10,000, May–Oct 2008–2018</span>`;}
+  return `<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>UCLA label <b>${p.observed_rate}</b><br>${cname()} <b>${v.toFixed(2)}</b><br>Error (prediction − label) <b>${e>0?'+':''}${e.toFixed(2)}</b> · ${w}<br><span style="opacity:.7">excess ER visits per 10,000, 2014–2018 Level 4</span>`;}
 function cmkMap(id){const m=L.map(id,{scrollWheelZoom:false,zoomSnap:.25}).setView([34.05,-118.3],9);
   m.attributionControl.addAttribution("ZIP geometry &amp; label: UCLA Heat Maps");CMPMAPS.push({m,t:null});return m;}
 function clayer(map,key,styleF){if(CLYR[key])CLYR[key].remove();
@@ -562,7 +586,7 @@ function drawCmp(){const s=SRC.sources[CSRC];
     clayer(CL,"L",f=>({...cbase,fillColor:seqColor(f.properties.observed_rate)}));
     clayer(CR,"R",f=>({...cbase,fillColor:seqColor(f.properties[cprop()])}));
     CL.invalidateSize();CR.invalidateSize();if(first)CL.fitBounds(CLYR.L.getBounds(),{padding:[10,10]});
-    $("#capL").innerHTML=`<b>UCLA label</b> — estimated excess ER visits per 10,000, total over May–Oct 2008–2018`;
+    $("#capL").innerHTML=`<b>UCLA label</b> — estimated excess ER visits per 10,000 · 2014–2018 Level 4`;
     $("#capR").innerHTML=`<b>Prediction</b> — ${cname()}, same unit and same colour scale`;
     $("#cmpLegend").innerHTML=cticks(CIVIDIS,SEQ_LAB)+`<span style="margin-left:8px">excess ER visits per 10,000 · same scale on both maps · maps move together</span>`;
   }else{
@@ -580,36 +604,31 @@ function drawCmp(){const s=SRC.sources[CSRC];
 function initCmp(){const bind=(attr,set)=>$$(`[data-${attr}]`).forEach(b=>b.onclick=()=>{$$(`[data-${attr}]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");set(b.dataset[attr]);drawCmp();});
   bind("cview",v=>CVIEW=v);bind("csrc",v=>CSRC=v);bind("cmodel",v=>CMODEL=v);drawCmp();}
 
-const name2={poisson:"Poisson · ridge, pop-weighted",random_forest:"Random Forest",gradient_boosting:"Gradient Boosting"};
-function fillModels(){const tb=$("#modelTable tbody"),m=METRICS.models,rows=Object.entries(m).map(([k,r])=>({k,...r.overall})),best=Math.max(...rows.map(r=>r.r2));
-  tb.innerHTML=rows.map(r=>`<tr class="${r.r2===best?'best':''}"><td>${name2[r.k]||r.k}</td><td>${r.r2.toFixed(3)}</td><td class="mono">[${r.r2_ci[0].toFixed(2)}, ${r.r2_ci[1].toFixed(2)}]</td><td>${r.spearman.toFixed(3)}</td><td>${Math.round(r.top10_recall*100)}%</td><td>${Math.round(r.top20_recall*100)}%</td></tr>`).join("");
-  const b=METRICS.baselines.ces4_percentile;
-  const mb=METRICS.baselines.predict_mean;
-  $("#baseline-line").innerHTML=`<b>Baselines.</b> Predicting the training-fold mean gives R² ${mb.r2.toFixed(2)}. On the same ${b.n} ZIPs that have a CalEnviroScreen 4.0 percentile, the percentile ranks ZIPs with ρ ${b.spearman.toFixed(2)} (top-10% ${Math.round(b.top10_recall*100)}%) against ρ ${b.poisson_spearman_same_zips.toFixed(2)} (top-10% ${Math.round(b.poisson_top10_same_zips*100)}%) for Poisson. Adding the four ACS features raises R² and ρ for all three models but does not improve the top-10%.`;}
+const modelNames = {poisson:"Poisson", random_forest:"Random Forest", gradient_boosting:"Gradient Boosting", population_only:"Population-only baseline"};
+function fillModels() {
+  $("#modelTable tbody").innerHTML = METRICS.map(row => `<tr><td>${modelNames[row.model]}</td><td>${row.features}</td><td>${row.r2.toFixed(3)}</td><td>${row.mae.toFixed(3)}</td><td>${row.hits}/29</td></tr>`).join("");
+}
 
 const KS=[5,10,20,40],RS=[1,2,3,5];
 const run=()=>SOL.runs.find(x=>x.k===KS[+$("#k").value]&&x.radius_mi===RS[+$("#r").value]);
 function updateSel(){$("#kval").textContent=KS[+$("#k").value];$("#rval").textContent=RS[+$("#r").value];
-  const m=run()[METHOD],set=(id,mid,v)=>{$(id).textContent=fmtPct(v);$(mid).style.width=((v||0)*100)+"%";};
+  const m=run()[METHOD],set=(id,mid,v)=>{$(id).textContent=v==null?"—":`${(100*v).toFixed(1)}%`;$(mid).style.width=((v||0)*100)+"%";};
   set("#c-pred","#m-pred",m.pred_coverage);set("#c-obs","#m-obs",m.obs_coverage);
   set("#c-worst","#m-worst",m.equity_income_quartile.worst_quartile_coverage);
   const eqI=m.equity_income_quartile,eqC=m.equity_ces_quartile;
   $("#equityTable tbody").innerHTML=[1,2,3,4].map(q=>`<tr><td>q${q}</td><td>${fmtPct(eqI['q'+q])}</td><td>${fmtPct(eqC['q'+q])}</td></tr>`).join("");
+  $("#selectedSummary").textContent = `${m.n_selected} centers selected · ${m.zips_covered} ZIP codes covered`;
   const names=new Set(m.sites);if(SELLAYER)SELLAYER.remove();
   SELLAYER=L.layerGroup(CENTERS.filter(c=>names.has(c.name)).map(c=>L.circleMarker([c.lat,c.lon],{radius:7,color:"#d1410a",weight:2.5,fillColor:"#f08c1d",fillOpacity:.95}).bindPopup(`<b>Selected</b><br>${c.name}`))).addTo(MAP);}
 
-function fillCA(){if(!CA)return;const A=CA.test_a_spatial_cv.models,B=CA.test_b_la_holdout.models;
-  const row=(label,m,star)=>`<tr class="${star?'best':''}"><td>${label}</td><td>${m.r2.toFixed(3)}</td><td>${m.spearman.toFixed(3)}</td><td>${Math.round(m.top10_recall*100)}%</td></tr>`;
-  const rows=[
-    {l:"Statewide spatial CV",n:"Gradient Boosting",m:A.gradient_boosting},
-    {l:"LA hold-out · all CHS",n:"Poisson",m:B.poisson.all_chs},
-    {l:"LA hold-out · level-4 label",n:"Poisson",m:B.poisson.chs4,star:true},
-    {l:"LA hold-out · level-4 label",n:"Random Forest",m:B.random_forest.chs4},
-    {l:"LA hold-out · level-4 days only",n:"Poisson",m:B.poisson.chs4_days_only},
-  ];
-  $("#caTable tbody").innerHTML=rows.map(r=>`<tr class="${r.star?'best':''}"><td>${r.l}</td><td>${r.n}</td><td>${r.m.r2.toFixed(3)}</td><td>${r.m.spearman.toFixed(3)}</td><td>${Math.round(r.m.top10_recall*100)}%</td></tr>`).join("");
-  const C4=CA.test_b_la_holdout.baselines.ces4_percentile_chs4,CD=CA.test_b_la_holdout.baselines.ces4_percentile_chs4_days_only;
-  $("#ca-note").innerHTML=`<b>How to read this.</b> Models are trained on California outside LA and tested on LA, with corrected CalEnviroScreen inputs. The all-CHS numbers mostly reflect the gap between heat levels. Within level 4, Poisson ranks LA ZIPs with <b>ρ ${B.poisson.chs4.spearman.toFixed(2)}</b> (★) on UCLA's level-4 label, which totals all heat levels, and ρ ${B.poisson.chs4_days_only.spearman.toFixed(2)} on level-4 days alone, where the amount does not transfer (R² ${B.poisson.chs4_days_only.r2.toFixed(2)}). On the same ${C4.n} ZIPs the CalEnviroScreen percentile has ρ ${C4.spearman.toFixed(2)} and ${CD.spearman.toFixed(2)}, against ${C4.poisson_spearman_same_zips.toFixed(2)} and ${CD.poisson_spearman_same_zips.toFixed(2)} for Poisson. Two inputs (asthma and heart-attack ER rates) share the label's ER records; without them the level-4-days ρ falls to about the index's level.`;}
+function fillCA() {
+  $("#caTable tbody").innerHTML = CA.map(row => `<tr><td>${modelNames[row.model]}</td><td>${row.r2.toFixed(3)}</td><td>${row.hits}/29</td><td>${row.rate_rho?.toFixed(3) ?? "—"}</td></tr>`).join("");
+}
+
+function fillSitingBenchmarks() {
+  const methods = ["model_poisson", "population", "random_mean_100", "label"];
+  $("#sitingBenchmarks tbody").innerHTML = SOL.benchmarks.map(row => `<tr><td>${row.k}</td>${methods.map(method => `<td>${row[method].toFixed(1)}%</td>`).join("")}</tr>`).join("");
+}
 
 function fillOutlook(){if(!PROJ)return;const s=PROJ.scenarios[SCEN];
   $("#outlookStats").innerHTML=`
@@ -619,12 +638,18 @@ function fillOutlook(){if(!PROJ)return;const s=PROJ.scenarios[SCEN];
   $("#projTable tbody").innerHTML=s.top15_zips.slice(0,10).map((z,i)=>`<tr class="${i===0?'best':''}"><td>${z.zip}</td><td>${z.observed_rate}</td><td>×${z.heat_factor}</td><td>${z.projected_rate_2030}</td></tr>`).join("");}
 
 function fillDownscale(){if(!DOWN)return;
-  $("#downscale-note").innerHTML=`<b>ZIP → tract downscale.</b> Splitting each ZIP’s excess-ER count across its census tracts by predicted rate × population is checked with a pseudo-ZIP recovery test, because no tract-level health data exist to validate against: ${DOWN.n_zips} LA ZIPs are merged into ${DOWN.n_groups} groups, each group’s known total is split back to its ZIPs, and the result is compared with the real ZIP values. ZIP-level MAE is ${DOWN.mae_model_split.toFixed(2)} for the model-weighted split vs ${DOWN.mae_population_split.toFixed(2)} for a plain population split (${Math.round(DOWN.improvement_vs_population*100)}% lower). This tests the splitting rule one level up; it does not validate the tract estimates themselves.`;}
+  $("#downscale-note").innerHTML=`<b>ZIP → tract downscale (2008–2018).</b> Splitting each ZIP’s excess-ER count across its census tracts by predicted rate × population is checked with a pseudo-ZIP recovery test, because no tract-level health data exist to validate against: ${DOWN.n_zips} LA ZIPs are merged into ${DOWN.n_groups} groups, each group’s known total is split back to its ZIPs, and the result is compared with the real ZIP values. ZIP-level MAE is ${DOWN.mae_model_split.toFixed(2)} for the model-weighted split vs ${DOWN.mae_population_split.toFixed(2)} for a plain population split (${Math.round(DOWN.improvement_vs_population*100)}% lower). This tests the splitting rule one level up; it does not validate the tract estimates themselves.`;}
 
-Promise.all(["zips.geojson","meta.json","metrics.json","solutions.json","centers.json","metrics_ca.json","projection_2030.json","downscale_validation.json","prediction_sources.json"].map(f=>fetch("data/"+f).then(r=>r.json())))
-.then(([g,meta,metrics,sol,centers,ca,proj,down,src])=>{GEO=g;SRC=src;META=meta;METRICS=metrics;SOL=sol;CENTERS=centers;CA=ca;PROJ=proj;DOWN=down;
-  $("#caveats").innerHTML=meta.caveats.map(c=>`<li>${c}</li>`).join("");
-  initMap();initCmp();fillModels();fillCA();fillOutlook();fillDownscale();
+Promise.all([reportGeography, reportCenters, reportData, readSiteData("projection_2030.json"), readSiteData("downscale_validation.json")])
+.then(([geo, centers, report, projection, downscale]) => {
+  GEO=geo; CENTERS=centers; SRC=report.prediction_sources; METRICS=report.models; SOL=report.siting; CA=report.transfer; PROJ=projection; DOWN=downscale;
+  $("#caveats").innerHTML = `
+    <li>UCLA’s labels are modeled estimates of historical excess ER visits. They are available by ZIP code.</li>
+    <li>Model inputs come from several data sources with different reporting years. Missing model inputs are filled using the training-fold median.</li>
+    <li>Two inputs measure prior asthma and heart-attack ER use. Transfer ranking is weaker when they are excluded.</li>
+    <li>Cooling-center coverage uses straight-line distance from ZIP centroids. Actual travel access and health benefits require separate evaluation.</li>
+    <li>The 2030 scenario and the ZIP-to-tract exercise use the earlier 2008–2018 estimates.</li>`;
+  initMap();initCmp();fillModels();fillCA();fillOutlook();fillDownscale();fillSitingBenchmarks();
   $$("[data-scen]").forEach(b=>b.onclick=()=>{$$("[data-scen]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");SCEN=b.dataset.scen;fillOutlook();});
   $$("[data-metric]").forEach(b=>b.onclick=()=>{$$("[data-metric]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");METRIC=b.dataset.metric;drawZips();});
   $("#showCenters").onchange=e=>toggleCenters(e.target.checked);

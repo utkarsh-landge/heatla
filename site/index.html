@@ -149,6 +149,14 @@ tbody tr.best td:first-child::after{content:" ★";color:var(--accent)}
 @media(min-width:620px){.slider-row{grid-template-columns:1fr 1fr 1fr;align-items:end}}
 .slider label{display:block;color:var(--ink2);font-size:.85rem;margin-bottom:8px}
 .slider label b{color:var(--ink);font-family:var(--mono);font-size:1.05rem}
+.custom-plan{border-top:1px solid var(--line);padding:12px 0 16px}
+.custom-plan summary{font-weight:600;cursor:pointer}
+.custom-plan .controls{margin:10px 0 4px;align-items:end}
+.custom-plan label{display:grid;gap:5px;font-size:.85rem;color:var(--ink2)}
+.custom-plan input{width:9em;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px}
+.custom-plan button:disabled{opacity:.55;cursor:default}
+.custom-result{margin:0 0 14px}
+.custom-result ul{margin:6px 0 0;padding-left:20px;columns:2 180px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--bg2);outline-offset:4px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);
   border:3px solid var(--card);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .15s}
@@ -313,7 +321,7 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
     Rate Spearman ρ measures how well the models rank visits per 10,000 residents.</p></div>
   <div class="card reveal" style="overflow-x:auto">
     <table id="caTable"><thead><tr><th>Model</th><th>Count R²</th><th>Top-29 hits</th><th>Rate Spearman ρ</th></tr></thead><tbody></tbody></table>
-    <p class="note" style="margin-top:14px">In the report’s Table 5 comparison, Poisson was trained on all four heat levels and evaluated on Level 4. Among the 273 LA ZIPs with a CalEnviroScreen percentile, Poisson ranked visit rates with ρ = 0.759, compared with 0.674 for the index. After removing the asthma and heart-attack ER visit rates, Poisson’s ρ was 0.657.</p>
+    <p class="note" style="margin-top:14px">On the same 273 LA ZIP codes, the Poisson model trained across all four heat levels achieved a Spearman correlation of 0.759 on Level 4, compared with 0.674 for the CalEnviroScreen index. After removing the prior asthma and heart-attack ER visit rates, the model ranked ZIP codes less accurately than the index.</p>
   </div>
 </section>
 
@@ -345,7 +353,7 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
     the Part 1 Poisson transfer model. We score coverage against UCLA’s 2014–2018 Level 4 estimates.
     The exact method solves an integer program. The greedy method adds the site with the largest gain at each step.</p></div>
   <div class="card reveal">
-    <p class="src" id="sitingOptions" style="margin-bottom:12px">The controls display precomputed plans for 5, 10, 20, or 40 centers at a radius of 1, 2, 3, or 5 miles.</p>
+    <p class="src" id="sitingOptions" style="margin-bottom:12px">Presets show precomputed plans for 5, 10, 20, or 40 centers at a radius of 1, 2, 3, or 5 miles.</p>
     <div class="slider-row">
       <div class="slider"><label for="k">Budget <b id="kval">10</b> centers</label><input type="range" id="k" min="0" max="3" step="1" value="1" aria-describedby="sitingOptions" aria-valuetext="10 centers"></div>
       <div class="slider"><label for="r">Radius <b id="rval">2</b> miles</label><input type="range" id="r" min="0" max="3" step="1" value="1" aria-describedby="sitingOptions" aria-valuetext="2 miles"></div>
@@ -353,12 +361,29 @@ footer .wrap{padding:28px 22px 46px;display:flex;justify-content:space-between;g
         <button data-method="exact" aria-pressed="true">Exact · ILP</button><button data-method="greedy" aria-pressed="false">Greedy</button>
       </div>
     </div>
+    <details class="custom-plan">
+      <summary>Custom plan</summary>
+      <form id="customPlan">
+        <div class="controls">
+          <label>Center budget<input id="customBudget" type="number" min="1" max="153" step="1" value="10" required></label>
+          <label>Radius (miles)<input id="customRadius" type="number" step="any" value="2" required></label>
+          <button id="solveCustom" class="cta-fill" type="submit">Solve plan</button>
+          <button id="cancelCustom" class="cta-text" type="button" hidden>Cancel</button>
+        </div>
+        <p class="src" id="customStatus" role="status" aria-live="polite"></p>
+      </form>
+    </details>
     <div class="cov">
       <div class="stat"><div class="n" id="c-pred">—</div><div class="l">predicted excess ER covered</div><div class="bar-meter"><i id="m-pred"></i></div></div>
       <div class="stat"><div class="n" id="c-obs">—</div><div class="l">UCLA-label excess ER covered</div><div class="bar-meter"><i id="m-obs"></i></div></div>
       <div class="stat"><div class="n" id="c-worst">—</div><div class="l">lowest predicted burden coverage across income quartiles</div><div class="bar-meter"><i id="m-worst"></i></div></div>
     </div>
     <p class="src" id="selectedSummary"></p>
+    <details class="custom-result" id="customSites" hidden>
+      <summary>Selected centers</summary>
+      <ul class="src"></ul>
+      <a class="src" href="#map-sec">View on the map</a>
+    </details>
     <h3 style="margin:14px 0 6px">Predicted burden coverage by quartile</h3>
     <table id="equityTable"><thead><tr><th>Quartile (low → high)</th><th>By income</th><th>By CalEnviroScreen</th></tr></thead><tbody></tbody></table>
     <p class="src" style="margin-top:10px">Each cell is the share of predicted burden covered within that quartile. Income quartiles use ACS 2022 five-year median household income. Selected centers are highlighted on the map above.</p>
@@ -584,12 +609,14 @@ function drawZips(){if(ZIPLAYER)ZIPLAYER.remove();
     const poverty = p.ces_poverty_pct == null ? "N/A" : `${p.ces_poverty_pct.toFixed(1)}%`;
     const value = metric => visitValue(p, metric, MAP_UNIT).toFixed(2);
     l.bindPopup(`<b>ZIP ${p.zip}</b>${p.is_90095?' ⚠ UCLA campus':''}<br>2014–2018 UCLA label <b>${value("observed_rate")}</b> · ${MAP_UNITS[MAP_UNIT].label}<br>LA out-of-fold: Poisson ${value("pred_poisson")} · RF ${value("pred_rf")} · GBM ${value("pred_gbm")}${proj}<br>Pop ${p.population.toLocaleString()} · CES percentile ${p.ces4_percentile==null||p.ces4_percentile<0||p.ces4_percentile>100?'N/A':p.ces4_percentile}<br>Below twice the federal poverty level (CalEnviroScreen 4.0): <b>${poverty}</b>`);
-  }}).addTo(MAP);legend();}
+  }}).addTo(MAP);SELLAYER?.eachLayer(layer=>layer.bringToFront());legend();}
 function initMap(){MAP=L.map("map",{scrollWheelZoom:false}).setView([34.05,-118.3],9);
   MAP.attributionControl.addAttribution("ZIP geometry &amp; target: UCLA Heat Maps");
   swapTiles();drawZips();MAP.fitBounds(ZIPLAYER.getBounds(),{padding:[14,14]});}
 function toggleCenters(on){if(CENTERLAYER){CENTERLAYER.remove();CENTERLAYER=null;}
-  if(on)CENTERLAYER=L.layerGroup(CENTERS.map(c=>L.circleMarker([c.lat,c.lon],{radius:3,color:"#d1410a",fillColor:"#d1410a",weight:1,fillOpacity:.85}).bindPopup(`<b>${c.name}</b><br>${c.city}`))).addTo(MAP);}
+  if(on)CENTERLAYER=L.layerGroup(CENTERS.map(c=>L.circleMarker([c.lat,c.lon],{radius:3,color:"#d1410a",fillColor:"#d1410a",weight:1,fillOpacity:.85}).bindPopup(`<b>${c.name}</b><br>${c.city}`))).addTo(MAP);
+  SELLAYER?.eachLayer(layer=>layer.bringToFront());
+}
 
 /* label vs prediction: side-by-side maps and error map.
    Fixed class breaks, so both maps and every model / version use the same colours. */
@@ -652,19 +679,85 @@ function fillModels() {
 
 const KS=[5,10,20,40],RS=[1,2,3,5];
 const run=()=>SOL.runs.find(x=>x.k===KS[+$("#k").value]&&x.radius_mi===RS[+$("#r").value]);
+let customWorker, customTimer;
+function stopCustom(status = "") {
+  customWorker?.terminate();
+  customWorker = undefined;
+  clearTimeout(customTimer);
+  $("#solveCustom").disabled = false;
+  $("#cancelCustom").hidden = true;
+  $("#customStatus").textContent = status;
+}
 function updateSel(){const scenario = run();
+  stopCustom();
+  $("#customSites").hidden = true;
+  $("#customSites").open = false;
   $("#kval").textContent = scenario.k;
   $("#rval").textContent = scenario.radius_mi;
   $("#k").setAttribute("aria-valuetext", `${scenario.k} centers`);
   $("#r").setAttribute("aria-valuetext", `${scenario.radius_mi} ${scenario.radius_mi === 1 ? "mile" : "miles"}`);
-  const m=scenario[METHOD],set=(id,mid,v)=>{$(id).textContent=v==null?"—":`${(100*v).toFixed(1)}%`;$(mid).style.width=((v||0)*100)+"%";};
+  renderPlan(scenario[METHOD]);
+}
+function renderPlan(m, prefix = "") {
+  const set=(id,mid,v)=>{$(id).textContent=v==null?"—":`${(100*v).toFixed(1)}%`;$(mid).style.width=((v||0)*100)+"%";};
   set("#c-pred","#m-pred",m.pred_coverage);set("#c-obs","#m-obs",m.obs_coverage);
   set("#c-worst","#m-worst",m.equity_income_quartile.worst_quartile_coverage);
   const eqI=m.equity_income_quartile,eqC=m.equity_ces_quartile;
   $("#equityTable tbody").innerHTML=[1,2,3,4].map(q=>`<tr><td>q${q}</td><td>${fmtPct(eqI['q'+q])}</td><td>${fmtPct(eqC['q'+q])}</td></tr>`).join("");
-  $("#selectedSummary").textContent = `${m.n_selected} centers selected · ${m.zips_covered} ZIP codes covered`;
+  $("#selectedSummary").textContent = `${prefix}${m.n_selected} centers selected · ${m.zips_covered} ZIP codes covered`;
   const names=new Set(m.sites);if(SELLAYER)SELLAYER.remove();
   SELLAYER=L.layerGroup(CENTERS.filter(c=>names.has(c.name)).map(c=>L.circleMarker([c.lat,c.lon],{radius:7,color:"#d1410a",weight:2.5,fillColor:"#f08c1d",fillOpacity:.95}).bindPopup(`<b>Selected</b><br>${c.name}`))).addTo(MAP);}
+
+function initCustomSiting() {
+  const demand = GEO.features.map(({properties:p}) => ({
+    lat:p.siting_lat, lon:p.siting_lon, predicted:p.siting_poisson_count, observed:p.observed_number,
+    incomeQuartile:p.siting_income_quartile, cesQuartile:p.siting_ces_quartile,
+  }));
+  $("#cancelCustom").onclick = () => stopCustom("Solve canceled.");
+  $("#customPlan").onsubmit = event => {
+    event.preventDefault();
+    if (customWorker) return;
+    const budget = $("#customBudget").valueAsNumber, radius = $("#customRadius").valueAsNumber;
+    if (!Number.isInteger(budget) || budget < 1 || budget > CENTERS.length || !Number.isFinite(radius) || radius <= 0) {
+      stopCustom(`Enter a whole-number budget from 1 to ${CENTERS.length} and a radius greater than zero.`);
+      return;
+    }
+    const failed = "The solver could not start or finish. Try again. The preset plans are still available.";
+    try {
+      customWorker = new Worker("siting-worker.mjs", {type:"module"});
+    } catch {
+      stopCustom(failed);
+      return;
+    }
+    $("#solveCustom").disabled = true;
+    $("#cancelCustom").hidden = false;
+    $("#customStatus").textContent = "Solving your plan…";
+    customTimer = setTimeout(() => stopCustom("The solver took too long to respond. Try again."), 35000);
+    customWorker.onerror = customWorker.onmessageerror = () => stopCustom(failed);
+    customWorker.onmessage = ({data}) => {
+      if (data.error) {
+        stopCustom(failed);
+        return;
+      }
+      if (data.status) {
+        stopCustom(`The solver could not prove optimality (${data.status}). No new plan was displayed.`);
+        return;
+      }
+      const miles = radius === 1 ? "mile" : "miles";
+      const status = data.optimal ? "Optimal" : data.allSites ? "All candidate sites selected" : "No predicted burden within reach";
+      renderPlan(data.plan, `Custom (${budget} max, ${radius} ${miles}) · `);
+      const list = $("#customSites ul");
+      list.replaceChildren(...data.plan.sites.map(name => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        return item;
+      }));
+      $("#customSites").hidden = list.childElementCount === 0;
+      stopCustom(status);
+    };
+    customWorker.postMessage({budget,radius,demand,sites:CENTERS});
+  };
+}
 
 function fillCA() {
   $("#caTable tbody").innerHTML = CA.map(row => `<tr><td>${modelNames[row.model]}</td><td>${row.r2.toFixed(3)}</td><td>${row.hits}/29</td><td>${row.rate_rho?.toFixed(3) ?? "—"}</td></tr>`).join("");
@@ -718,7 +811,7 @@ Promise.all([reportGeography, reportCenters, reportData, readSiteData("projectio
   });
   $("#showCenters").onchange=e=>toggleCenters(e.target.checked);
   $$("[data-method]").forEach(b=>b.onclick=()=>{$$("[data-method]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");METHOD=b.dataset.method;updateSel();});
-  $("#k").oninput=updateSel;$("#r").oninput=updateSel;updateSel();})
+  $("#k").oninput=updateSel;$("#r").oninput=updateSel;initCustomSiting();updateSel();})
 .catch(e=>$("main").insertAdjacentHTML("afterbegin",`<div class="card note" style="margin-top:20px">Could not load site data (${e}). Serve this folder over HTTP: <code>python3 -m http.server</code></div>`));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!localStorage.getItem("heatla-theme")){$("#themeBtn").innerHTML=eff()==="dark"?sun:moon;swapTiles();}});
 </script>
